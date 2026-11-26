@@ -1,0 +1,1099 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Propuesta de diseño con datos inventados: coches, kilómetros y horas por obra, en el móvil y en la tablet.">
+<meta name="theme-color" content="#1f5f8b">
+<title>Tajo · Propuesta de diseño 1.0.1</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231f5f8b'/%3E%3Cpath d='M9 21V12l7-4 7 4v9' fill='none' stroke='white' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M14 21v-4h4v4' fill='none' stroke='white' stroke-width='2.4'/%3E%3C/svg%3E">
+<style>
+:root{
+  --pri:#1f5f8b; --pri-2:#174a6d; --pri-soft:#e4eef6; --on-pri:#fff;
+  --bg:#f3f5f7; --card:#fff; --card-2:#f7f9fa; --line:#e2e7eb; --text:#1a2329; --muted:#5d6b75;
+  --ok:#17754a; --ok-soft:#e1f3e9; --warn:#8f5a00; --warn-soft:#fdf0d5; --bad:#b4232c; --bad-soft:#fbe5e6;
+  --page:#e7ecef; --frame:#172026; --r:14px;
+  --sh:0 1px 2px rgba(16,24,32,.05),0 2px 10px rgba(16,24,32,.05);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.42;color:var(--text);background:var(--page)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+input,select,textarea{font:inherit;color:var(--text)}
+svg.i{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.num{font-variant-numeric:tabular-nums}
+.mut{color:var(--muted)} .sm{font-size:13px} .xs{font-size:12px}
+.b{font-weight:650}
+
+/* ---------- Página (ordenador) ---------- */
+.topbar{display:flex;align-items:center;gap:12px;padding:14px 26px}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--pri);color:#fff;display:grid;place-items:center;flex:none}
+.logo svg.i{width:20px;height:20px;stroke-width:2.2}
+.topbar b{font-size:19px}
+.topbar span{color:var(--muted);font-size:13.5px}
+.layout{display:flex;justify-content:center;align-items:flex-start;gap:36px;padding:4px 24px 28px}
+#device{background:var(--bg);overflow:hidden;position:relative;flex:none;box-shadow:0 18px 50px rgba(16,24,32,.22)}
+#device.movil{width:390px;height:min(830px,calc(100vh - 92px));border:12px solid var(--frame);border-radius:48px}
+#device.tablet{width:min(1040px,calc(100vw - 470px));height:min(740px,calc(100vh - 92px));border:14px solid var(--frame);border-radius:30px}
+#guide{width:370px;flex:none;background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:22px 22px 16px;max-height:calc(100vh - 92px);display:flex;flex-direction:column}
+
+/* ---------- Pantalla completa (móvil o tablet de verdad) ---------- */
+body.full{background:var(--bg)}
+body.full .topbar,body.full .layout>#guide{display:none}
+body.full .layout{display:block;padding:0}
+body.full #device{width:100vw;height:calc(100dvh - 46px);border:0;border-radius:0;box-shadow:none}
+.strip{display:none}
+body.full .strip{display:flex;align-items:center;gap:10px;height:46px;padding:0 12px;background:var(--card);border-bottom:1px solid var(--line);font-size:13px}
+.strip .logo{width:28px;height:28px;border-radius:8px}
+.strip .logo svg.i{width:16px;height:16px}
+.strip .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.strip button{background:var(--pri);color:#fff;border-radius:999px;padding:6px 14px;font-weight:600;display:flex;gap:6px;align-items:center}
+.strip button svg.i{width:17px;height:17px}
+
+/* ---------- Panel «Toca lo que quieras» ---------- */
+.eyebrow{color:var(--pri);font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+#guide h2,.gsheet h2{margin:6px 0 6px;font-size:24px;line-height:1.2}
+.gintro{color:var(--muted);margin:0 0 12px;font-size:14.5px}
+.seg{display:flex;background:var(--card-2);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
+.seg button{flex:1;padding:6px 8px;border-radius:8px;font-size:13px;color:var(--muted);font-weight:600}
+.seg button.on{background:var(--card);color:var(--pri);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.ctrl{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.ctrl .fila{display:flex;align-items:center;gap:8px}
+.ctrl .fila>span{font-size:12.5px;color:var(--muted);width:62px;flex:none}
+.ctrl .seg{flex:1}
+.gtabs{display:flex;gap:18px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.gtabs button{padding:8px 0;font-weight:650;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;font-size:14px}
+.gtabs button.on{color:var(--text);border-color:var(--pri)}
+.glist{overflow-y:auto;flex:1;min-height:120px;margin:0 -8px;padding:0 8px}
+.glist::-webkit-scrollbar{width:6px}.glist::-webkit-scrollbar-thumb{background:#c5ced5;border-radius:3px}
+.ggrupo{font-size:12px;color:var(--muted);font-weight:700;margin:12px 0 2px}
+.gitem{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 8px;border-radius:10px;border-bottom:1px solid var(--line)}
+.gitem:hover{background:var(--card-2)}
+.gitem.on{background:var(--pri-soft)}
+.gitem .n{width:26px;height:26px;border-radius:50%;background:var(--pri-soft);color:var(--pri);font-size:12.5px;font-weight:700;display:grid;place-items:center;flex:none}
+.gitem.on .n{background:var(--pri);color:#fff}
+.gitem .tt{flex:1;font-size:14.5px;line-height:1.3}
+.gitem .ver{color:var(--pri);font-weight:650;font-size:13px;white-space:nowrap}
+.gq{margin-top:10px;background:#fff8dd;border:1px solid #f0d77d;border-radius:12px;padding:10px 12px}
+.gq .tit{font-size:11.5px;font-weight:800;color:#7a5a00;letter-spacing:.05em;text-transform:uppercase;margin-bottom:3px}
+.gq p{margin:0 0 6px;font-size:13.5px}
+.gq textarea{width:100%;border:1px solid #e3cf86;border-radius:8px;padding:7px 9px;resize:vertical;min-height:52px;background:#fff;font-size:13.5px}
+.gpie{color:var(--muted);font-size:12px;margin-top:10px}
+.gacc{display:flex;gap:8px;margin:8px 0 4px}
+.gacc button{flex:1;justify-content:center}
+.gsheet{position:fixed;inset:0;z-index:80;background:rgba(10,16,22,.45);display:flex;align-items:flex-end}
+.gsheet .caja{background:var(--card);width:100%;max-height:88dvh;border-radius:20px 20px 0 0;padding:18px 18px 12px;display:flex;flex-direction:column;animation:sube .22s ease-out}
+.gsheet .cab{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+
+/* ---------- La app ---------- */
+.app{height:100%;display:flex;flex-direction:column;position:relative;background:var(--bg)}
+.sbar{display:flex;justify-content:space-between;align-items:center;padding:12px 26px 2px;font-size:13px;font-weight:650;background:var(--card)}
+.sbar .bat{width:22px;height:11px;border:1.6px solid currentColor;border-radius:3px;position:relative}
+.sbar .bat::after{content:"";position:absolute;inset:1.5px 5px 1.5px 1.5px;background:currentColor;border-radius:1px}
+.ahead{display:flex;align-items:center;gap:12px;padding:10px 16px 12px;background:var(--card);border-bottom:1px solid var(--line)}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.ahead .tt{flex:1;min-width:0}
+.ahead .tt b{display:block;font-size:17px;line-height:1.2}
+.ahead .tt span{font-size:12.5px;color:var(--muted)}
+.icbtn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--muted);position:relative}
+.icbtn:hover{background:var(--card-2)}
+.icbtn .pt{position:absolute;top:7px;right:7px;min-width:16px;height:16px;border-radius:8px;background:var(--warn);color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;padding:0 4px}
+.abody{flex:1;display:flex;min-height:0}
+.content{flex:1;overflow-y:auto;padding:14px 14px 26px;min-width:0}
+.content.confab{padding-bottom:44px}
+.cwrap{display:flex;flex-direction:column;gap:12px}
+.tablet .cwrap{max-width:none}
+.tablet .cwrap.estrecho{max-width:620px;margin:0 auto}
+
+.tabbar{display:flex;align-items:flex-end;background:var(--card);border-top:1px solid var(--line);padding:4px 4px 8px;position:relative}
+.tabbar .tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px 2px;font-size:11.5px;color:var(--muted)}
+.tabbar .tab.on{color:var(--pri);font-weight:650}
+.tabbar .hueco{flex:1}
+.fab{position:absolute;left:50%;transform:translateX(-50%);top:-26px;width:66px;height:66px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(31,95,139,.45);border:4px solid var(--card)}
+.fab svg.i{width:26px;height:26px}
+.fab.trabajando{background:#c2410c;box-shadow:0 6px 18px rgba(194,65,12,.4)}
+.fab.hecho{background:var(--ok);box-shadow:0 6px 18px rgba(23,117,74,.35)}
+
+.rail{width:212px;flex:none;background:var(--card);border-right:1px solid var(--line);padding:14px 10px;display:flex;flex-direction:column;gap:3px;overflow-y:auto}
+.rail .ri{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;color:var(--text);font-size:14.5px;text-align:left}
+.rail .ri:hover{background:var(--card-2)}
+.rail .ri.on{background:var(--pri-soft);color:var(--pri);font-weight:650}
+.rail .ri .pt{margin-left:auto;background:var(--warn-soft);color:var(--warn);font-size:11.5px;font-weight:700;border-radius:9px;padding:0 7px}
+.rail .fichar{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--pri);color:#fff;border-radius:12px;padding:12px;font-weight:650;margin-bottom:10px}
+.rail .fichar.trabajando{background:#c2410c}.rail .fichar.hecho{background:var(--ok)}
+
+/* piezas */
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:14px}
+.card h3{margin:0 0 8px;font-size:15.5px}
+.ctit{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}
+.ctit h3{margin:0}
+.h1{font-size:21px;font-weight:700;margin:2px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:12px;padding:10px 16px;font-weight:650;background:var(--card-2);border:1px solid var(--line);min-height:44px}
+.btn:hover{filter:brightness(.98)}
+.btn.pri{background:var(--pri);color:#fff;border-color:var(--pri)}
+.btn.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.btn.nar{background:#c2410c;color:#fff;border-color:#c2410c}
+.btn.full{width:100%}
+.btn.gr{min-height:54px;font-size:16.5px;border-radius:14px}
+.btn.peq{min-height:34px;padding:6px 12px;font-size:13.5px;border-radius:10px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.enl{color:var(--pri);font-weight:650}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 13px;font-size:14px;text-align:left;line-height:1.25}
+.chip.on{background:var(--pri-soft);border-color:var(--pri);color:var(--pri);font-weight:650}
+.chip small{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.bd{display:inline-block;font-size:12px;font-weight:650;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.bd.ok{background:var(--ok-soft);color:var(--ok)}.bd.warn{background:var(--warn-soft);color:var(--warn)}.bd.bad{background:var(--bad-soft);color:var(--bad)}.bd.info{background:var(--pri-soft);color:var(--pri)}.bd.gris{background:var(--card-2);color:var(--muted);border:1px solid var(--line)}
+.cod{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:13px;font-weight:600}
+.estado{text-align:center;padding:6px 4px 10px}
+.estado .grande{font-size:42px;font-weight:700;letter-spacing:-.5px;line-height:1.1}
+.fila{display:flex;align-items:center;gap:10px}
+.fila.entre{justify-content:space-between}
+.lin{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.lin:last-child{border-bottom:0}
+.lin .iz{min-width:0}
+.campo{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--muted)}
+.campo input,.campo select,.campo textarea,.inp{border:1px solid var(--line);border-radius:10px;padding:10px 11px;background:var(--card);min-height:44px;font-size:15px;width:100%}
+.campo textarea{min-height:70px;resize:vertical}
+.lbl{font-size:13px;color:var(--muted);font-weight:600;margin:4px 0 6px}
+.dosc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tablet .kpis{grid-template-columns:repeat(4,1fr)}
+.kpi .v{font-size:23px;font-weight:700;margin-top:2px}
+.kpi .e{font-size:12.5px;color:var(--muted)}
+.kpi .s{font-size:12px;color:var(--muted)}
+.aviso{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:10px;font-size:14px;width:100%;text-align:left}
+.aviso+.aviso{margin-top:6px}
+.aviso .pu{width:9px;height:9px;border-radius:50%;margin-top:6px;flex:none}
+.aviso.bad{background:var(--bad-soft)}.aviso.bad .pu{background:var(--bad)}
+.aviso.warn{background:var(--warn-soft)}.aviso.warn .pu{background:var(--warn)}
+.aviso.info{background:var(--pri-soft)}.aviso.info .pu{background:var(--pri)}
+.barras{display:flex;flex-direction:column;gap:9px}
+.barra{display:grid;grid-template-columns:minmax(80px,40%) 1fr auto;gap:10px;align-items:center;font-size:13px}
+.barra .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.barra .pi{display:block;height:9px;background:var(--card-2);border-radius:5px;overflow:hidden}
+.barra .re{display:block;height:100%;background:var(--pri);border-radius:5px}
+.barra .ci{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.semanita{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:end;height:84px;margin-top:6px}
+.semanita .d{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px;color:var(--muted);height:100%;justify-content:flex-end}
+.semanita .col{width:100%;max-width:34px;background:var(--pri-soft);border-radius:6px;position:relative;min-height:4px}
+.semanita .col.lleno{background:var(--pri)}
+.semanita .col.hoy{background:repeating-linear-gradient(45deg,var(--pri-soft),var(--pri-soft) 4px,#cfe0ee 4px,#cfe0ee 8px)}
+.stepper{display:flex;align-items:center;gap:6px}
+.stepper button{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}
+.stepper button svg.i{width:18px;height:18px}
+.stepper .v{min-width:54px;text-align:center;font-weight:700;font-size:16px}
+.check{display:flex;align-items:center;gap:12px;padding:10px 2px;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.check .cx{width:24px;height:24px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;flex:none}
+.check.on .cx{background:var(--pri);border-color:var(--pri);color:#fff}
+.check .cx svg.i{width:16px;height:16px;stroke-width:2.6}
+.nota{background:var(--pri-soft);border-radius:12px;padding:10px 12px;font-size:13.5px}
+.offline{background:#3d2f12;color:#fde8b5;border-radius:12px;padding:11px 12px;font-size:13.5px;display:flex;gap:10px;align-items:flex-start}
+.offline svg.i{width:20px;height:20px;margin-top:1px}
+.tabla{width:100%;border-collapse:collapse;font-size:13.5px}
+.tabla th{text-align:left;font-size:12px;color:var(--muted);font-weight:650;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--card-2)}
+.tabla td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tabla tr:last-child td{border-bottom:0}
+.tabla .r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tabla td.cel{cursor:pointer}.tabla td.cel:hover{background:var(--pri-soft)}
+.tabla tr.grupo td{background:var(--card-2);font-size:12.5px}
+.tabla tfoot td{font-weight:700;background:var(--card-2)}
+.tcaja{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);overflow:auto}
+.lp{white-space:nowrap;font-size:12.5px}.lp .x{color:var(--warn);font-weight:700}
+.minirej{display:grid;grid-template-columns:minmax(0,1fr) repeat(5,40px);gap:4px;align-items:center;font-size:12.5px}
+.minirej .c{height:38px;border-radius:8px;background:var(--card-2);display:grid;place-items:center;font-weight:650;font-variant-numeric:tabular-nums}
+.minirej .c.p{background:var(--warn-soft);color:var(--warn)}
+.minirej .c.v{background:var(--ok-soft);color:var(--ok)}
+.navsem{display:flex;align-items:center;gap:8px}
+.navsem .t{flex:1;text-align:center;font-weight:650;font-size:14.5px}
+.navsem button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}
+.navsem button:disabled{opacity:.4}
+.placa{display:inline-block;border:2px solid var(--text);border-radius:6px;padding:2px 10px 2px 22px;font-family:ui-monospace,Consolas,monospace;font-weight:700;font-size:18px;letter-spacing:1px;position:relative;background:#fff;color:#111}
+.placa::before{content:"E";position:absolute;left:0;top:0;bottom:0;width:15px;background:#2848a8;color:#fff;font-size:10px;display:grid;place-items:center;font-family:system-ui;letter-spacing:0}
+.hist{max-width:360px;min-width:220px;font-size:12.5px;color:var(--muted);background:var(--card-2);border-radius:8px;padding:7px 9px;margin-top:6px}
+
+/* hojas que suben desde abajo */
+.velo{position:absolute;inset:0;background:rgba(10,16,22,.42);z-index:30;display:flex;align-items:flex-end}
+.tablet .velo{align-items:center;justify-content:center}
+.hoja{background:var(--card);width:100%;max-height:92%;overflow-y:auto;border-radius:22px 22px 0 0;padding:8px 16px 18px;animation:sube .24s ease-out}
+.tablet .hoja{width:min(560px,92%);border-radius:20px;padding:18px 20px 20px}
+.hoja .asa{width:40px;height:5px;border-radius:3px;background:var(--line);margin:4px auto 10px}
+.tablet .hoja .asa{display:none}
+.hoja .cab{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.hoja .cab b{font-size:18px}
+.hoja .pila{display:flex;flex-direction:column;gap:12px}
+@keyframes sube{from{transform:translateY(40px)}to{transform:none}}
+@keyframes fade{from{transform:scale(.985)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* cámara simulada */
+.cam{position:absolute;inset:0;z-index:40;background:#0d1114;color:#fff;display:flex;flex-direction:column}
+.cam .top{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;font-size:14px}
+.cam .visor{flex:1;display:grid;place-items:center;position:relative;overflow:hidden}
+.cam .papel{width:min(220px,62%);background:#f5f1e6;color:#2a2a2a;border-radius:4px;padding:16px 14px;font-family:ui-monospace,Consolas,monospace;font-size:12px;line-height:1.55;transform:rotate(-3deg);box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.cam .odo{width:min(250px,70%);background:#111;border:3px solid #333;border-radius:14px;padding:18px;text-align:center;font-family:ui-monospace,Consolas,monospace;color:#7fe0ff;font-size:30px;letter-spacing:3px;box-shadow:0 0 0 6px #222}
+.cam .odo small{display:block;font-size:11px;letter-spacing:1px;color:#8aa;margin-top:4px}
+.cam .marco{position:absolute;inset:18% 12%;border:2px solid rgba(255,255,255,.6);border-radius:16px;pointer-events:none}
+.cam .scan{position:absolute;left:12%;right:12%;height:2px;background:#5ad1ff;box-shadow:0 0 12px #5ad1ff;top:18%;animation:scan 1.2s ease-in-out infinite alternate}
+@keyframes scan{to{top:82%}}
+.cam .pie{padding:16px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.cam .disparo{width:70px;height:70px;border-radius:50%;border:4px solid #fff;background:rgba(255,255,255,.18)}
+.cam .res{background:#fff;color:var(--text);border-radius:16px;padding:14px;width:100%;max-width:420px}
+.toast{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);background:#1a2329;color:#fff;padding:9px 15px;border-radius:12px;font-size:13.5px;z-index:60;max-width:88%;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.tablet .toast{bottom:24px}
+.anim{animation:sube .25s ease-out}
+@media (max-width:900px){body.full .rail{width:176px}body.full .opc{display:none}}
+@media (max-width:1180px){#guide{width:330px}#device.tablet{width:calc(100vw - 420px)}}
+</style>
+</head>
+<body>
+<div class="strip"></div>
+<div class="topbar"></div>
+<div class="layout"><div id="device"></div><aside id="guide" aria-label="Explorar la app"></aside></div>
+<div id="gsheet"></div>
+<noscript><p style="padding:24px">Esta propuesta necesita JavaScript.</p></noscript>
+<script>
+'use strict';
+const VERSION = '1.0.1';
+const CLAVE_DATOS = 'tajo-demo-datos-v1', CLAVE_RESP = 'tajo-demo-respuestas-v1';
+
+/* ================= Iconos ================= */
+const IC = {
+  logo:'<path d="M4 20V10l8-5 8 5v10"/><path d="M10 20v-5h4v5"/>',
+  hoy:'<path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.5V20h12V9.5"/>',
+  semana:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  coche:'<path d="M3 16.5V12l2.2-4.6A2 2 0 0 1 7 6.3h10a2 2 0 0 1 1.8 1.1L21 12v4.5h-2.2M7.2 16.5h9.6M3 16.5h2.2M3 12h18"/><circle cx="7.2" cy="16.8" r="1.9"/><circle cx="16.8" cy="16.8" r="1.9"/>',
+  cuadrilla:'<circle cx="9" cy="8.5" r="3.2"/><path d="M3 20c0-3.4 2.7-6 6-6s6 2.6 6 6"/><circle cx="17.2" cy="9.3" r="2.5"/><path d="M16 14.2c2.9.3 5 2.6 5 5.8"/>',
+  yo:'<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c0-4.1 3.4-7.3 7.5-7.3s7.5 3.2 7.5 7.3"/>',
+  play:'<path d="M8.5 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/>',
+  stop:'<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" stroke="none"/>',
+  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  cambiar:'<path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/>',
+  camara:'<path d="M4 8.5h3.2L9 6h6l1.8 2.5H20v10.5H4z"/><circle cx="12" cy="13.5" r="3.4"/>',
+  campana:'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.8 1.8H4.2z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+  resumen:'<rect x="3.5" y="3.5" width="7" height="8.5" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="5" rx="1.8"/><rect x="13.5" y="11.5" width="7" height="9" rx="1.8"/><rect x="3.5" y="15" width="7" height="5.5" rx="1.8"/>',
+  partes:'<rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 8.5h6M9 12h6M9 15.5h3.5"/>',
+  reloj:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  obra:'<path d="M3 20.5h18M5 20.5V10l7-5 7 5v10.5"/><path d="M9.5 20.5V15h5v5.5"/>',
+  surtidor:'<path d="M5 20.5v-15A1.5 1.5 0 0 1 6.5 4h6A1.5 1.5 0 0 1 14 5.5v15M3.5 20.5h12M5 10h9"/><path d="M14 8l3 2.2V17a1.5 1.5 0 0 0 3 0V9l-3-3"/>',
+  sinred:'<path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.8 16a4.6 4.6 0 0 1 6.4 0"/><circle cx="12" cy="19.3" r="1" fill="currentColor"/><path d="M3.5 3.5l17 17"/>',
+  escudo:'<path d="M12 3.2l7.5 2.8v5.7c0 4.6-3.2 7.8-7.5 9-4.3-1.2-7.5-4.4-7.5-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  bajar:'<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>',
+  x:'<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
+  mas:'<path d="M12 5.5v13M5.5 12h13"/>',
+  menos:'<path d="M5.5 12h13"/>',
+  der:'<path d="M9.5 6l6 6-6 6"/>',
+  izq:'<path d="M14.5 6l-6 6 6 6"/>',
+  lista:'<path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.8" cy="6.5" r="1" fill="currentColor"/><circle cx="4.8" cy="12" r="1" fill="currentColor"/><circle cx="4.8" cy="17.5" r="1" fill="currentColor"/>',
+  editar:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+};
+const svg = (n, s) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"${s ? ` style="width:${s}px;height:${s}px"` : ''}>${IC[n]}</svg>`;
+
+/* ================= Utilidades ================= */
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+const dos = n => String(n).padStart(2, '0');
+const iso = d => `${d.getFullYear()}-${dos(d.getMonth() + 1)}-${dos(d.getDate())}`;
+const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const masDias = (s, n) => { const d = parse(s); d.setDate(d.getDate() + n); return iso(d); };
+const hoyIso = () => iso(new Date());
+const lunes = s => masDias(s, -((parse(s).getDay() + 6) % 7));
+const diasEntre = (a, b) => Math.round((parse(b) - parse(a)) / 864e5);
+const laborable = s => { const g = parse(s).getDay(); return g !== 0 && g !== 6; };
+const ahoraMin = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
+const hm = m => m == null ? '—' : `${dos(Math.floor(m / 60))}:${dos(Math.round(m % 60))}`;
+const aMin = t => { if (!t) return null; const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+const fecha = s => s ? s.split('-').reverse().join('/') : '—';
+const nf = (n, d = 0) => new Intl.NumberFormat('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d }).format(n);
+const nh = n => new Intl.NumberFormat('es-ES', { maximumFractionDigits: 2 }).format(n);
+const eur = n => new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: Math.abs(n) >= 1000 ? 0 : 2 }).format(n);
+const suma = a => a.reduce((x, y) => x + y, 0);
+const plural = (n, a, b) => `${nf(n)} ${n === 1 ? a : b}`;
+const DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const DC = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const diaLargo = s => { const d = parse(s); return `${DIAS[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]}`; };
+const nombreMes = m => { const [y, mm] = m.split('-').map(Number); return `${MESES[mm - 1]} de ${y}`; };
+const masMes = (m, n) => { const [y, mm] = m.split('-').map(Number); const d = new Date(y, mm - 1 + n, 1); return `${d.getFullYear()}-${dos(d.getMonth() + 1)}`; };
+
+/* ================= Datos inventados ================= */
+// Nada de esto es real. Las matrículas llevan vocales a propósito: las matrículas españolas actuales no las usan.
+function generar(hoyD) {
+  let semilla = 20261126;
+  const r = () => { semilla |= 0; semilla = semilla + 0x6D2B79F5 | 0; let t = Math.imul(semilla ^ semilla >>> 15, 1 | semilla); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const entre = (a, b) => a + Math.floor(r() * (b - a + 1));
+  const elegir = a => a[Math.floor(r() * a.length)];
+  const hoy = iso(hoyD);
+  let n = 0; const id = p => `${p}${++n}`;
+  const categorias = [{ id:'enc', nombre:'Encargado', costeHora:27 }, { id:'of1', nombre:'Oficial de 1ª', costeHora:24 }, { id:'of2', nombre:'Oficial de 2ª', costeHora:21 }, { id:'ayu', nombre:'Ayudante', costeHora:18 }];
+  const proyectos = [
+    ['99104','Instalación eléctrica nave industrial','Obra',18], ['99117','Climatización edificio de oficinas','Obra',32],
+    ['99121','Reforma de instalaciones en colegio','Obra',12], ['99130','Fontanería bloque de viviendas','Obra',41],
+    ['99138','Placas solares en polideportivo','Obra',27], ['99142','Mantenimiento centro comercial','Obra',22],
+    ['99150','Alumbrado de urbanización','Obra',36], ['99156','Protección contra incendios en almacén','Obra',15],
+    ['AD12-99','Avería en cuadro eléctrico','Administración',9], ['AD15-99','Reparación de bomba de calor','Administración',14],
+    ['AD21-99','Revisión de grupo electrógeno','Administración',24], ['TALLER','Nave y taller','Interno',0], ['FORMAC','Formación','Interno',0],
+  ].map(([codigo, nombre, tipo, km]) => ({ codigo, nombre, tipo, km }));
+  const P = c => proyectos.find(p => p.codigo === c);
+  const NOM = ['Adrián','Beatriz','Carlos','Daniel','Elena','Fernando','Gonzalo','Héctor','Irene','Javier','Lorena','Manuel','Nerea','Óscar','Pablo','Raúl','Sergio','Tomás','Unai','Víctor','Yolanda','Rubén'];
+  const INI = ['B.','L.','S.','D.','N.','V.','G.','R.','T.','M.','P.','F.','C.'];
+  const coches = [['Furgoneta mediana','DEM','Empresa'],['Furgoneta grande','PRU','Empresa'],['Furgoneta pequeña','FAL','Empresa'],['Furgoneta mediana','EJE','Renting'],['Furgoneta grande','UNO','Renting'],['Furgoneta pequeña','OJO','Empresa'],['Pick-up','AJO','Empresa'],['Turismo','ECO','Renting']]
+    .map(([vehiculo, letras, propiedad], i) => ({ id:'c' + (i + 1), matricula:`${entre(1000, 9999)} ${letras}`, vehiculo, propiedad, conductorId:null, km:entre(38000, 172000), itv:masDias(hoy, entre(45, 320)), seguro:masDias(hoy, entre(45, 320)), revisionCadaKm:30000, ultimaRevisionKm:0 }));
+  const DEF = [
+    { cats:['enc','of1','of2','ayu'], obras:['99104','99156'], coche:0 }, { cats:['enc','of1','ayu','ayu'], obras:['99117','99130'], coche:1 },
+    { cats:['enc','of2','ayu'], obras:['99121','99104'], coche:2 }, { cats:['enc','of1','of2','ayu'], obras:['99138','99150'], coche:3, apuntaEncargado:true },
+    { cats:['of1','of2','ayu'], obras:['99130','99117'], coche:4 }, { cats:['of1','ayu','ayu'], obras:['99150','99138','99156'], coche:5 },
+    { cats:['of1'], obras:['99142'], coche:6, tecnico:true },
+  ];
+  const empleados = [], cuadrillas = [];
+  DEF.forEach((q, qi) => {
+    const miembros = q.cats.map(cat => { const k = empleados.length; const e = { id:'e' + (k + 1), nombre:`${NOM[k]} ${INI[(k * 5) % INI.length]}`, categoria:cat, cuadrillaId:'q' + (qi + 1) }; empleados.push(e); return e.id; });
+    coches[q.coche].conductorId = miembros[0];
+    cuadrillas.push({ id:'q' + (qi + 1), nombre:q.tecnico ? 'Mantenimiento' : `Cuadrilla ${qi + 1}`, jefeId:miembros[0], miembros, cocheId:coches[q.coche].id, obras:q.obras, apuntaEncargado:!!q.apuntaEncargado, tecnico:!!q.tecnico });
+  });
+  const jornadas = [], partes = [], trayectos = [], gastos = [];
+  const inicio = masDias(hoy, -45), lunHoy = lunes(hoy), lunAnt = masDias(lunHoy, -7);
+  const kmRuta = new Map(coches.map(c => [c.id, c.km]));
+  const ultRep = new Map(coches.map(c => [c.id, -entre(0, 4)]));
+  const ADS = ['AD12-99','AD15-99','AD21-99'];
+  let diaN = 0;
+  for (let f = inicio; f <= hoy; f = masDias(f, 1)) {
+    if (!laborable(f)) continue;
+    diaN++;
+    const esHoy = f === hoy, semana = Math.floor(diasEntre(inicio, f) / 7);
+    cuadrillas.forEach((q, qi) => {
+      const obra = q.obras[(semana + qi) % q.obras.length];
+      let tramos;
+      const taller = !q.tecnico && r() < .04, formac = !q.tecnico && !taller && r() < .015;
+      if (taller) tramos = [{ p:'TALLER', h:8 }];
+      else if (formac) tramos = [{ p:'FORMAC', h:8 }];
+      else if (q.tecnico) { const ad = elegir(ADS), h = elegir([2,3,4]); tramos = r() < .55 ? [{ p:ad, h }, { p:obra, h:8 - h }] : [{ p:obra, h:8 }]; }
+      else if (r() < .14) { const ad = elegir(ADS), h = elegir([2,2.5,3]); tramos = [{ p:ad, h }, { p:obra, h:8 - h }]; }
+      else tramos = [{ p:obra, h:8 }];
+      const extra = !esHoy && r() < .12 ? elegir([1,1.5,2]) : 0;
+      const ent0 = 450 + entre(-8, 8);
+      q.miembros.forEach((eid, mi) => {
+        const ausente = !esHoy && r() < .025;
+        const sinFichar = esHoy && ((qi === 1 && mi === 3) || (qi === 4 && mi === 2));
+        if (ausente || sinFichar) return;
+        const entrada = ent0 + entre(-4, 6), pausa = 30, salida = entrada + 510 + extra * 60 + entre(-3, 6);
+        const origen = q.apuntaEncargado ? 'Encargado' : 'Móvil';
+        const j = { id:id('j'), empleadoId:eid, fecha:f, entrada, salida:esHoy ? null : salida, pausa, origen, correcciones:[] };
+        if (esHoy) { j.tramos = [{ proyecto:tramos[0].p, desde:entrada }]; if (mi === 0 && !taller && !formac) { j.cocheId = q.cocheId; j.kmIni = kmRuta.get(q.cocheId); } }
+        jornadas.push(j);
+        if (esHoy) return;
+        const validado = f < lunHoy && !(f >= lunAnt && qi === 3);
+        tramos.forEach((t, ti) => partes.push({ id:id('p'), empleadoId:eid, fecha:f, proyecto:t.p, horas:t.h, extra:ti === tramos.length - 1 ? extra : 0, validado, origen }));
+      });
+      if (esHoy || taller || formac) return;
+      const cond = q.miembros[0];
+      let km = kmRuta.get(q.cocheId), desde = 'Nave', kmD = 0;
+      tramos.forEach(t => { const p = P(t.p); const dist = Math.max(4, Math.abs(p.km - kmD)) + entre(0, 3); trayectos.push({ id:id('t'), fecha:f, cocheId:q.cocheId, empleadoId:cond, desde, hasta:p.nombre, kmIni:km, kmFin:km + dist, proyecto:p.codigo }); km += dist; desde = p.nombre; kmD = p.km; });
+      const ult = P(tramos[tramos.length - 1].p), vuelta = ult.km + entre(0, 3);
+      trayectos.push({ id:id('t'), fecha:f, cocheId:q.cocheId, empleadoId:cond, desde, hasta:'Nave', kmIni:km, kmFin:km + vuelta, proyecto:ult.codigo });
+      km += vuelta; kmRuta.set(q.cocheId, km);
+      if (diaN - ultRep.get(q.cocheId) >= entre(4, 6)) { ultRep.set(q.cocheId, diaN); const l = entre(38, 66); gastos.push({ id:id('g'), cocheId:q.cocheId, fecha:f, tipo:'Combustible', importe:Math.round(l * 149) / 100, detalle:`${l} litros` }); }
+      if (r() < .03) gastos.push({ id:id('g'), cocheId:q.cocheId, fecha:f, tipo:'Peaje o aparcamiento', importe:elegir([3.2,4.5,6.8,9.15]), detalle:'' });
+    });
+  }
+  coches.forEach(c => { c.km = kmRuta.get(c.id); c.ultimaRevisionKm = c.km - entre(3000, 25000); });
+  coches[1].itv = masDias(hoy, 9); coches[3].itv = masDias(hoy, -2); coches[4].seguro = masDias(hoy, 18);
+  coches[5].ultimaRevisionKm = coches[5].km + 650 - 30000;
+  gastos.push({ id:id('g'), cocheId:'c3', fecha:masDias(hoy, -16), tipo:'Taller', importe:286.4, detalle:'Cambio de pastillas de freno' });
+  const pasadas = jornadas.filter(j => j.salida && j.fecha < hoy && j.fecha >= masDias(hoy, -12));
+  [pasadas[3], pasadas[17]].filter(Boolean).forEach((j, i) => {
+    j.correcciones.push({ cuando:`${fecha(j.fecha)} 18:${i ? '02' : '40'}`, quien:'Oficina', motivo:i === 0 ? 'Se le olvidó fichar la salida. Lo confirma el encargado.' : 'Fichó la salida antes de volver a la nave.', antes:{ entrada:j.entrada, salida:i === 0 ? null : j.salida - 45 }, despues:{ entrada:j.entrada, salida:j.salida } });
+    j.origen += ' + Oficina';
+  });
+  return { version:1, generadoEl:hoy, costeKm:0.26, categorias, proyectos, empleados, cuadrillas, coches, jornadas, partes, trayectos, gastos, sig:n };
+}
+
+/* ================= Preguntas para la empresa ================= */
+const PREGUNTAS = [
+  ['p1','Cómo lo hacéis hoy','¿Quién rellena hoy las horas de cada persona y cada obra, y cada cuánto? ¿De dónde salen: partes en papel, WhatsApp, de memoria…?'],
+  ['p2','Cómo lo hacéis hoy','¿Cómo apuntáis hoy la hora de entrada y de salida de cada día (el registro de jornada)? ¿En papel, con una app, en un Excel?'],
+  ['p3','Cómo lo hacéis hoy','¿Usáis códigos que no son proyectos, como taller, nave, formación o vacaciones? ¿Cuáles?'],
+  ['p4','Cómo lo hacéis hoy','¿Apuntáis hoy los kilómetros y los repostajes en algún sitio? ¿Os vale una foto del cuentakilómetros y del ticket?'],
+  ['p5','Cómo lo hacéis hoy','¿Podéis pasarnos un ejemplo de cada Excel o papel que uséis, con datos inventados?'],
+  ['p6','Personas y coches','¿Cuántas personas apuntan horas y cuántos coches tenéis? ¿Hay obras sin cobertura de móvil?'],
+  ['p7','Personas y coches','¿Los coches son de la empresa, de renting o de los propios empleados? ¿Se usan también fuera del trabajo?'],
+  ['p8','Personas y coches','¿Algún coche lleva ya GPS o localizador?'],
+  ['p9','Personas y coches','¿Cada coche tiene un conductor fijo, o os los vais turnando?'],
+  ['p10','Personas y coches','Por la mañana, ¿pasáis por la nave antes de ir a la obra, o salís directamente desde casa? ¿Se cambia de obra a menudo en el mismo día?'],
+  ['p11','Qué queréis sacar','¿Qué es lo que más os importa: horas por obra, kilómetros por coche, lo que cuesta cada coche, los avisos de ITV y revisiones, o datos para las nóminas?'],
+  ['p12','Qué queréis sacar','¿Queréis que los kilómetros y los coches cuenten como coste de cada obra? ¿A qué precio por kilómetro?'],
+  ['p13','Qué queréis sacar','¿La gestoría o asesoría necesita algo de aquí para las nóminas (horas extra, pluses, dietas, kilómetros)?'],
+  ['p14','Quién lo usa','¿Quién apuntaría: cada empleado, el encargado por su cuadrilla, o la oficina?'],
+  ['p15','Quién lo usa','¿Desde el móvil, desde una tablet o desde el ordenador? ¿Tenéis móviles o tablets de empresa?'],
+  ['p16','Quién lo usa','¿Quién revisa y da por buenos los partes?'],
+  ['p17','Parte legal','¿Qué convenio colectivo aplicáis?'],
+  ['p18','Parte legal','¿Tenéis representantes de los trabajadores?'],
+  ['p19','Parte legal','¿Quién os lleva la parte laboral y la de protección de datos? Nos gustaría contar con esa persona antes de decidir lo del registro de jornada y lo del GPS.'],
+  ['p20','Odoo','¿Qué partes de Odoo pensáis usar, y para cuándo? ¿Habéis mirado sus módulos de flota, de horas o de fichaje?'],
+  ['p21','Esta propuesta','¿Qué le sobra y qué le falta? ¿Qué es lo que más usaríais?'],
+].map(([id, grupo, texto]) => ({ id, grupo, texto }));
+const PREG = Object.fromEntries(PREGUNTAS.map(p => [p.id, p]));
+
+/* ================= Estado ================= */
+let D;            // datos inventados
+let RESP = {};    // respuestas a las preguntas
+const S = {
+  rol:'campo', persona:'e2', device:'movil', modo:'marco', tab:'hoy',
+  hoja:null, camara:null, form:{}, offline:false, pendientes:0,
+  semCampo:null, semOf:null, dia:null, mes:null, cocheVista:null,
+  panel:'funciones', feat:null, gAbierto:false, toast:null,
+};
+function cargar() {
+  const hoy = hoyIso();
+  let g = null;
+  try { g = JSON.parse(localStorage.getItem(CLAVE_DATOS) || 'null'); } catch (e) { g = null; }
+  D = g && g.version === 1 && g.generadoEl === hoy ? g : generar(new Date());
+  try { RESP = JSON.parse(localStorage.getItem(CLAVE_RESP) || '{}') || {}; } catch (e) { RESP = {}; }
+  guardar();
+}
+function guardar() { try { localStorage.setItem(CLAVE_DATOS, JSON.stringify(D)); } catch (e) { /* sin almacenamiento */ } }
+function guardarResp() { try { localStorage.setItem(CLAVE_RESP, JSON.stringify(RESP)); } catch (e) { /* sin almacenamiento */ } }
+const nid = p => `${p}x${++D.sig}`;
+
+/* temporizadores cancelables */
+let timers = [];
+const after = (ms, fn) => { const t = setTimeout(() => { timers = timers.filter(x => x !== t); fn(); }, ms); timers.push(t); };
+const clearT = () => { timers.forEach(clearTimeout); timers = []; };
+
+/* consultas */
+const emp = id => D.empleados.find(e => e.id === id);
+const coche = id => D.coches.find(c => c.id === id);
+const proy = c => D.proyectos.find(p => p.codigo === c);
+const cuad = id => D.cuadrillas.find(q => q.id === id);
+const cat = id => D.categorias.find(c => c.id === id);
+const costeHora = eid => { const e = emp(eid); return e ? cat(e.categoria).costeHora : 0; };
+const horasP = p => p.horas + (p.extra || 0);
+const kmT = t => t.kmFin - t.kmIni;
+const minT = j => j.salida == null ? null : j.salida - j.entrada - (j.pausa || 0);
+const nom = id => (emp(id) || { nombre:'—' }).nombre;
+const pnom = c => (proy(c) || { nombre:c }).nombre;
+const yo = () => emp(S.persona);
+const esJefe = e => { const q = e && cuad(e.cuadrillaId); return !!(q && q.jefeId === e.id && !q.tecnico); };
+const miCoche = e => D.coches.find(c => c.conductorId === e.id);
+const jHoy = eid => D.jornadas.find(j => j.empleadoId === eid && j.fecha === hoyIso());
+const estadoHoy = eid => { const j = jHoy(eid); return !j ? 'sin' : j.salida == null ? 'trabajando' : 'hecho'; };
+function sugerida(e) {
+  const j = jHoy(e.id); if (j && j.tramos && j.tramos.length) return j.tramos[j.tramos.length - 1].proyecto;
+  const ps = D.partes.filter(p => p.empleadoId === e.id).sort((a, b) => b.fecha.localeCompare(a.fecha));
+  return ps.length ? ps[0].proyecto : (cuad(e.cuadrillaId) || { obras:['99104'] }).obras[0];
+}
+function obrasDe(e) {
+  const q = cuad(e.cuadrillaId);
+  const base = [sugerida(e), ...(q ? q.obras : [])];
+  return [...new Set([...base, 'AD12-99', 'AD15-99', 'TALLER'])].slice(0, 5);
+}
+
+/* ================= Funciones de la lista «Explorar» ================= */
+const FEATS = [
+  { g:'movil', t:'Fichar con un toque: dónde y con qué coche', q:'p15', ver:() => { campo('e8', 'hoy'); if (estadoHoy('e8') === 'sin') abrirEmpezar(); } },
+  { g:'movil', t:'Cambiar de obra sin parar el día', q:'p10', ver:() => { campo('e2', 'hoy'); if (estadoHoy('e2') === 'trabajando') S.hoja = { tipo:'fichar' }; } },
+  { g:'movil', t:'Al terminar, horas por obra y kilómetros, casi sin escribir', q:'p1', ver:() => { campo('e1', 'hoy'); if (estadoHoy('e1') === 'trabajando') abrirTerminar(); } },
+  { g:'movil', t:'Foto del ticket o del cuentakilómetros', q:'p4', ver:() => { campo('e1', 'coche'); abrirCamara('ticket'); } },
+  { g:'movil', t:'Mi semana, con lo que ya validó la oficina', q:'p16', ver:() => { campo('e2', 'semana'); S.semCampo = masDias(lunes(hoyIso()), -7); } },
+  { g:'movil', t:'El encargado apunta por su cuadrilla', q:'p14', ver:() => { campo('e1', 'cuadrilla'); abrirCuadrilla(); } },
+  { g:'movil', t:'Sin cobertura en la obra: se envía después', q:'p6', ver:() => { campo('e2', 'hoy'); S.offline = true; S.pendientes = Math.max(S.pendientes, 2); } },
+  { g:'movil', t:'Qué se guarda de ti y quién lo ve', q:'p19', ver:() => { campo('e2', 'yo'); } },
+  { g:'tablet', t:'Avisos de ITV, seguro y revisiones', q:'p7', ver:() => { oficina('resumen'); } },
+  { g:'tablet', t:'Partes de la semana: revisar y validar de una vez', q:'p3', ver:() => { oficina('partes'); S.semOf = masDias(lunes(hoyIso()), -7); } },
+  { g:'tablet', t:'Registro de jornada: corregir deja rastro', q:'p2', ver:() => { oficina('jornada'); const c = D.jornadas.find(j => j.correcciones.length); S.dia = c ? c.fecha : hoyIso(); } },
+  { g:'tablet', t:'Lo que cuesta cada obra: horas y kilómetros', q:'p12', ver:() => { oficina('obras'); } },
+  { g:'tablet', t:'Para Tesorería, por obra y sin nombres', q:'p13', ver:() => { oficina('obras'); S.hoja = { tipo:'export' }; } },
+  { g:'tablet', t:'Cada coche: gastos, viajes y coste por km', q:'p8', ver:() => { oficina('coches'); S.cocheVista = 'c4'; } },
+];
+function campo(persona, tab) { S.rol = 'campo'; S.persona = persona; S.tab = tab; if (S.modo === 'marco') S.device = 'movil'; }
+function oficina(tab) { S.rol = 'oficina'; S.tab = tab; S.cocheVista = null; if (S.modo === 'marco') S.device = 'tablet'; }
+
+/* ================= Formularios de las hojas ================= */
+function abrirEmpezar() {
+  const e = yo(), c = miCoche(e);
+  S.form = { obra:sugerida(e), coche:c ? c.id : '', km:c ? c.km : '' };
+  S.hoja = { tipo:'empezar' };
+}
+function repartir(j, salida, pausa) {
+  const r = {};
+  (j.tramos || []).forEach((t, i) => { const fin = i < j.tramos.length - 1 ? j.tramos[i + 1].desde : salida; r[t.proyecto] = (r[t.proyecto] || 0) + Math.max(0, fin - t.desde); });
+  const k = Object.keys(r);
+  if (k.length) { const mayor = k.sort((a, b) => r[b] - r[a])[0]; r[mayor] = Math.max(0, r[mayor] - pausa); }
+  const out = {}; Object.entries(r).forEach(([p, m]) => { out[p] = Math.round(m / 15) / 4; }); return out;
+}
+function abrirTerminar() {
+  const j = jHoy(S.persona); if (!j) return;
+  j.tramos = j.tramos || [{ proyecto:sugerida(yo()), desde:j.entrada }];
+  const salida = Math.max(ahoraMin(), j.entrada + 510), pausa = 30;
+  const rep = repartir(j, salida, pausa);
+  const kmFin = j.cocheId ? j.kmIni + suma(Object.keys(rep).map(c => (proy(c) || { km:10 }).km)) * 2 + 3 : '';
+  S.form = { salida, pausa, rep, kmFin };
+  S.hoja = { tipo:'terminar' };
+}
+function abrirCuadrilla() {
+  const e = yo(), q = cuad(e.cuadrillaId);
+  S.form = { obra:sugerida(e), horas:8, extra:0, sel:[...q.miembros] };
+}
+function abrirCamara(para) { clearT(); S.camara = { para, fase:'enfoca' }; }
+
+/* ================= Pintar ================= */
+function render() {
+  const prev = document.querySelector('#device .content');
+  const clave = `${S.rol}|${S.tab}|${S.cocheVista}|${S.device}`;
+  const scroll = prev && render.clave === clave ? prev.scrollTop : 0;
+  render.clave = clave;
+  const gl = document.querySelector('.glist'), gScroll = gl ? gl.scrollTop : 0;
+  document.body.classList.toggle('full', S.modo !== 'marco');
+  const dev = S.modo === 'tablet' ? 'tablet' : S.modo === 'movil' ? 'movil' : S.device;
+  const device = document.getElementById('device');
+  device.className = dev;
+  device.innerHTML = vApp(dev);
+  document.querySelector('.topbar').innerHTML = `<div class="logo">${svg('logo')}</div><b>Tajo</b><span>· propuesta de diseño · coches, kilómetros y horas por obra · datos inventados</span>`;
+  document.querySelector('.strip').innerHTML = `<div class="logo">${svg('logo')}</div><div class="t"><b>Tajo</b> <span class="mut">· datos inventados</span></div>${S.feat != null ? `<button data-act="g-abrir" style="background:#fff3c4;color:#6b4e00">Pregunta</button>` : ''}<button data-act="g-abrir">${svg('lista')}Explorar</button>`;
+  if (S.modo === 'marco') document.getElementById('guide').innerHTML = vGuia(false);
+  document.getElementById('gsheet').innerHTML = S.modo !== 'marco' && S.gAbierto ? `<div class="gsheet" data-act="g-cerrar-fondo"><div class="caja">${vGuia(true)}</div></div>` : '';
+  const c = document.querySelector('#device .content');
+  if (c && scroll) c.scrollTop = scroll;
+  const gl2 = document.querySelector('.glist');
+  if (gl2) {
+    gl2.scrollTop = gScroll;
+    const on = gl2.querySelector('.gitem.on');
+    if (on) { const top = on.offsetTop - gl2.offsetTop, bot = top + on.offsetHeight; if (top < gl2.scrollTop || bot > gl2.scrollTop + gl2.clientHeight) gl2.scrollTop = Math.max(0, top - 30); }
+  }
+}
+
+function vApp(dev) {
+  const of = S.rol === 'oficina';
+  const e = of ? null : yo();
+  let cab, cuerpo, nav = '', rail = '';
+  if (of) {
+    const avisos = calcAvisos().filter(a => a.nivel !== 'info').length;
+    const TIT = { resumen:'Resumen', coches:'Coches', partes:'Partes de horas', jornada:'Registro de jornada', obras:'Obras y costes' };
+    cab = `<div class="logo" style="width:42px;height:42px;border-radius:12px">${svg('logo')}</div><div class="tt"><b>${TIT[S.tab] || 'Resumen'}</b><span>Oficina · ${diaLargo(hoyIso())}</span></div><button class="icbtn" data-act="tab:resumen" aria-label="Avisos">${svg('campana')}${avisos ? `<span class="pt">${avisos}</span>` : ''}</button>`;
+    cuerpo = ({ resumen:vResumen, coches:d => S.cocheVista ? vCocheFicha(S.cocheVista, d) : vCoches(d), partes:vPartes, jornada:vJornada, obras:vObras }[S.tab] || vResumen)(dev);
+    const T = [['resumen','resumen','Resumen'],['coches','coche','Coches'],['partes','partes','Partes'],['jornada','reloj','Jornada'],['obras','obra','Obras']];
+    if (dev === 'tablet') rail = `<nav class="rail">${T.map(([t, i, n]) => `<button class="ri ${S.tab === t ? 'on' : ''}" data-act="tab:${t}">${svg(i)}${n}${t === 'resumen' && avisos ? `<span class="pt">${avisos}</span>` : ''}</button>`).join('')}<div style="margin-top:auto" class="xs mut">Propuesta ${VERSION} · datos inventados</div></nav>`;
+    else nav = `<nav class="tabbar">${T.map(([t, i, n]) => `<button class="tab ${S.tab === t ? 'on' : ''}" data-act="tab:${t}">${svg(i)}${n}</button>`).join('')}</nav>`;
+  } else {
+    const jefe = esJefe(e), est = estadoHoy(e.id);
+    const ini = e.nombre.split(' ').map(x => x[0]).join('').slice(0, 2);
+    cab = `<button class="avatar" data-act="tab:yo" aria-label="Tus datos">${esc(ini)}</button><div class="tt"><b>Hola, ${esc(e.nombre.split(' ')[0])}</b><span>${esc(cat(e.categoria).nombre)}${jefe ? ' · ' + esc(cuad(e.cuadrillaId).nombre) : ''}</span></div>${S.offline ? `<button class="icbtn" data-act="online" aria-label="Sin cobertura" style="color:#c2410c">${svg('sinred')}<span class="pt">${S.pendientes}</span></button>` : ''}`;
+    cuerpo = ({ hoy:vHoy, semana:vSemana, coche:vCoche, cuadrilla:vCuadrilla, yo:vYo }[S.tab] || vHoy)(dev);
+    const T = [['hoy','hoy','Hoy'],['semana','semana','Semana'],['coche','coche','Coche'], jefe ? ['cuadrilla','cuadrilla','Cuadrilla'] : ['yo','yo','Yo']];
+    const fabIc = est === 'trabajando' ? 'stop' : est === 'hecho' ? 'check' : 'play';
+    const fabTxt = est === 'trabajando' ? 'Cambiar de obra o terminar' : est === 'hecho' ? 'Jornada terminada' : 'Empezar jornada';
+    if (dev === 'tablet') rail = `<nav class="rail"><button class="fichar ${est}" data-act="fab">${svg(fabIc, 18)}${est === 'trabajando' ? 'Cambiar o terminar' : est === 'hecho' ? 'Terminada' : 'Empezar jornada'}</button>${[...T, ...(jefe ? [['yo','yo','Tus datos']] : [])].map(([t, i, n]) => `<button class="ri ${S.tab === t ? 'on' : ''}" data-act="tab:${t}">${svg(i)}${n}</button>`).join('')}<div style="margin-top:auto" class="xs mut">Propuesta ${VERSION} · datos inventados</div></nav>`;
+    else nav = `<nav class="tabbar">${T.slice(0, 2).map(([t, i, n]) => `<button class="tab ${S.tab === t ? 'on' : ''}" data-act="tab:${t}">${svg(i)}${n}</button>`).join('')}<span class="hueco"></span>${T.slice(2).map(([t, i, n]) => `<button class="tab ${S.tab === t ? 'on' : ''}" data-act="tab:${t}">${svg(i)}${n}</button>`).join('')}<button class="fab ${est}" data-act="fab" aria-label="${fabTxt}">${svg(fabIc)}</button></nav>`;
+  }
+  const sbar = dev === 'movil' && S.modo === 'marco' ? `<div class="sbar"><span>${hm(ahoraMin())}</span><span class="fila" style="gap:6px">${S.offline ? svg('sinred', 15) : ''}<span class="bat"></span></span></div>` : '';
+  return `<div class="app">${sbar}<header class="ahead">${cab}</header>
+    <div class="abody">${rail}<main class="content ${!of && dev === 'movil' ? 'confab' : ''}">${cuerpo}</main></div>${nav}
+    ${S.hoja ? vHoja(dev) : ''}${S.camara ? vCamara() : ''}${S.toast ? `<div class="toast" role="status">${esc(S.toast)}</div>` : ''}</div>`;
+}
+
+/* ---------- Campo: Hoy ---------- */
+function vHoy(dev) {
+  const e = yo(), j = jHoy(e.id), hoy = hoyIso(), c = miCoche(e);
+  let estado;
+  if (!j) estado = `<div class="card"><div class="estado"><div class="mut">Aún no has empezado</div><div class="grande num">${hm(ahoraMin())}</div><div class="mut sm">${diaLargo(hoy)}</div></div>
+      <button class="btn pri gr full" data-act="fab">${svg('play', 20)}Empezar jornada</button><p class="xs mut" style="text-align:center;margin:8px 0 0">No se usa tu ubicación.</p></div>`;
+  else if (j.salida == null) {
+    const t = Math.max(0, ahoraMin() - j.entrada), act = j.tramos && j.tramos.length ? j.tramos[j.tramos.length - 1].proyecto : sugerida(e);
+    estado = `<div class="card"><div class="estado"><div class="mut">Trabajando desde las ${hm(j.entrada)}</div><div class="grande num" data-reloj="${j.entrada}">${Math.floor(t / 60)} h ${dos(t % 60)}</div>
+        <div style="margin-top:6px"><span class="bd info">${esc(act)} · ${esc(pnom(act))}</span></div></div>
+      ${(j.tramos || []).length > 1 ? j.tramos.map(x => `<div class="lin"><span class="mut">Desde las ${hm(x.desde)}</span><span class="cod">${esc(x.proyecto)}</span></div>`).join('') : ''}
+      ${j.cocheId ? `<div class="lin"><span class="mut">Coche</span><span>${esc(coche(j.cocheId).matricula)} · salió con ${nf(j.kmIni)} km</span></div>` : ''}
+      <div class="dosc" style="margin-top:10px"><button class="btn" data-act="hoja:fichar">${svg('cambiar', 18)}Otra obra</button><button class="btn nar" data-act="terminar-ver">${svg('stop', 16)}Terminar</button></div></div>`;
+  } else {
+    const ps = D.partes.filter(p => p.empleadoId === e.id && p.fecha === hoy);
+    const v = j.trayectoId && D.trayectos.find(t => t.id === j.trayectoId);
+    estado = `<div class="card anim"><div class="estado"><div class="mut">Jornada terminada ${svg('check', 16)}</div><div class="grande num">${hm(j.entrada)} – ${hm(j.salida)}</div><div class="mut sm">${nh(minT(j) / 60)} h de trabajo · ${j.pausa} min de pausa</div></div>
+      ${ps.map(p => `<div class="lin"><span><span class="cod">${esc(p.proyecto)}</span> <span class="mut sm">${esc(pnom(p.proyecto))}</span></span><b class="num">${nh(p.horas)} h${p.extra ? ` <span style="color:var(--warn)">+${nh(p.extra)}</span>` : ''}</b></div>`).join('')}
+      ${v ? `<div class="lin"><span class="mut">Coche ${esc(coche(v.cocheId).matricula)}</span><b class="num">${nf(kmT(v))} km</b></div>` : ''}
+      <p class="sm mut" style="margin:10px 0 0">${S.offline ? 'Guardado en el móvil: se enviará al volver la señal.' : 'Ya está en la oficina.'} Si algo está mal, la oficina lo corrige y queda apuntado por qué.</p>
+      ${j.demo ? '<button class="btn peq full" style="margin-top:10px" data-act="deshacer">Volver a probar (solo en la demo)</button>' : ''}</div>`;
+  }
+  const lun = lunes(hoy), dias = [0,1,2,3,4].map(i => masDias(lun, i));
+  const hs = dias.map(d => suma(D.partes.filter(p => p.empleadoId === e.id && p.fecha === d).map(horasP)));
+  const sem = `<div class="card"><div class="ctit"><h3>Esta semana</h3><button class="enl sm" data-act="tab:semana">Ver ›</button></div>
+    <div class="fila entre"><span class="mut sm">Llevas</span><b class="num">${nh(suma(hs))} h</b></div>
+    <div class="semanita">${dias.map((d, i) => `<div class="d"><div class="col ${d === hoy && !hs[i] ? 'hoy' : hs[i] ? 'lleno' : ''}" style="height:${d === hoy && !hs[i] ? 30 : Math.max(6, hs[i] / 10 * 100)}%"></div>${DC[parse(d).getDay()]}</div>`).join('')}</div></div>`;
+  const ccard = c ? (() => { const dI = diasEntre(hoy, c.itv), rv = c.ultimaRevisionKm + c.revisionCadaKm - c.km; const av = dI < 0 ? `<span class="bd bad">ITV caducada</span>` : dI <= 30 ? `<span class="bd warn">ITV en ${dI} días</span>` : rv <= 1500 ? `<span class="bd warn">Revisión en ${nf(rv)} km</span>` : `<span class="bd ok">Todo en regla</span>`;
+    return `<button class="card fila entre" style="text-align:left;width:100%" data-act="tab:coche"><span class="fila">${svg('coche')}<span><b>${esc(c.matricula)}</b><br><span class="mut sm">${esc(c.vehiculo)} · ${nf(c.km)} km</span></span></span>${av}</button>`; })() : '';
+  const off = S.offline ? `<div class="offline">${svg('sinred')}<div><b>Sin cobertura.</b> Lo que apuntes se guarda en el móvil y se envía solo al volver la señal. ${plural(S.pendientes, 'apunte espera', 'apuntes esperan')}.<div style="margin-top:8px"><button class="btn peq" style="background:#fde8b5;color:#3d2f12;border:0" data-act="online">Volver la señal (demo)</button></div></div></div>` : '';
+  return `<div class="cwrap ${dev === 'tablet' ? 'estrecho' : ''}">${off}${estado}${sem}${ccard}</div>`;
+}
+
+/* ---------- Campo: Semana ---------- */
+function vSemana(dev) {
+  const e = yo(), hoy = hoyIso();
+  if (!S.semCampo) S.semCampo = lunes(hoy);
+  const dias = [0,1,2,3,4,5,6].map(i => masDias(S.semCampo, i));
+  let tot = 0, ext = 0;
+  const filas = dias.map(d => {
+    const j = D.jornadas.find(x => x.empleadoId === e.id && x.fecha === d), ps = D.partes.filter(p => p.empleadoId === e.id && p.fecha === d);
+    if (!j && !ps.length && !laborable(d)) return '';
+    tot += suma(ps.map(horasP)); ext += suma(ps.map(p => p.extra || 0));
+    const val = ps.length && ps.every(p => p.validado);
+    return `<div class="card" style="padding:11px 13px"><div class="fila entre"><b>${DC[parse(d).getDay()]} ${parse(d).getDate()}</b><span class="fila" style="gap:6px"><span class="mut sm">${j ? `${hm(j.entrada)} – ${j.salida == null ? 'ahora' : hm(j.salida)}` : d > hoy ? '' : 'sin fichar'}</span>${val ? '<span class="bd ok">Validado</span>' : ps.length ? '<span class="bd gris">Pendiente</span>' : ''}</span></div>
+      ${ps.map(p => `<div class="lin"><span><span class="cod">${esc(p.proyecto)}</span> <span class="mut sm">${esc(pnom(p.proyecto))}</span></span><span class="num">${nh(p.horas)} h${p.extra ? ` <b style="color:var(--warn)">+${nh(p.extra)}</b>` : ''}</span></div>`).join('')}</div>`;
+  }).join('');
+  const km = suma(D.trayectos.filter(t => t.empleadoId === e.id && t.fecha >= dias[0] && t.fecha <= dias[6]).map(kmT));
+  return `<div class="cwrap ${dev === 'tablet' ? 'estrecho' : ''}">
+    <div class="navsem"><button data-act="semC:-7" aria-label="Semana anterior">${svg('izq')}</button><div class="t">Semana del ${parse(dias[0]).getDate()} de ${MESES[parse(dias[0]).getMonth()]}</div><button data-act="semC:7" aria-label="Semana siguiente" ${dias[0] >= lunes(hoy) ? 'disabled' : ''}>${svg('der')}</button></div>
+    <div class="card"><div class="dosc" style="grid-template-columns:1fr 1fr 1fr;text-align:center"><div><div class="mut xs">Horas</div><b style="font-size:21px" class="num">${nh(tot)}</b></div><div><div class="mut xs">Extra</div><b style="font-size:21px" class="num">${nh(ext)}</b></div><div><div class="mut xs">Km conducidos</div><b style="font-size:21px" class="num">${nf(km)}</b></div></div></div>
+    ${filas}<p class="xs mut" style="margin:0">«Validado» quiere decir que la oficina ya lo ha revisado.</p></div>`;
+}
+
+/* ---------- Campo: Coche ---------- */
+function vCoche(dev) {
+  const e = yo(), j = jHoy(e.id), c = miCoche(e) || (j && j.cocheId && coche(j.cocheId));
+  if (!c) return `<div class="cwrap ${dev === 'tablet' ? 'estrecho' : ''}"><div class="card"><h3>No llevas coche fijo</h3><p class="mut" style="margin:0">Si conduces un día, eliges el coche al empezar la jornada y apuntas los kilómetros.</p></div></div>`;
+  const hoy = hoyIso(), dI = diasEntre(hoy, c.itv), dS = diasEntre(hoy, c.seguro), rv = c.ultimaRevisionKm + c.revisionCadaKm - c.km;
+  const bdF = d => d < 0 ? `<span class="bd bad">Caducada</span>` : d <= 30 ? `<span class="bd warn">En ${d} días</span>` : `<span class="bd ok">En regla</span>`;
+  const viajes = D.trayectos.filter(t => t.cocheId === c.id).sort((a, b) => b.fecha.localeCompare(a.fecha) || b.kmIni - a.kmIni).slice(0, 4);
+  const gas = D.gastos.filter(g => g.cocheId === c.id).sort((a, b) => b.fecha.localeCompare(a.fecha)).slice(0, 3);
+  return `<div class="cwrap ${dev === 'tablet' ? 'estrecho' : ''}">
+    <div class="card" style="text-align:center"><span class="placa">${esc(c.matricula)}</span><div class="mut sm" style="margin-top:8px">${esc(c.vehiculo)} · ${esc(c.propiedad)}</div><div class="grande num" style="font-size:30px;font-weight:700;margin-top:4px">${nf(c.km)} km</div></div>
+    <div class="dosc"><button class="btn pri" data-act="cam:ticket">${svg('surtidor', 19)}Repostar</button><button class="btn" data-act="cam:odo">${svg('camara', 19)}Cuentakilómetros</button></div>
+    <div class="card"><h3>Papeles y revisiones</h3><div class="lin"><span>ITV <span class="mut sm">${fecha(c.itv)}</span></span>${bdF(dI)}</div><div class="lin"><span>Seguro <span class="mut sm">${fecha(c.seguro)}</span></span>${bdF(dS)}</div><div class="lin"><span>Revisión <span class="mut sm">a los ${nf(c.ultimaRevisionKm + c.revisionCadaKm)} km</span></span>${rv <= 0 ? '<span class="bd bad">Pasada</span>' : rv <= 1500 ? `<span class="bd warn">Faltan ${nf(rv)} km</span>` : '<span class="bd ok">En regla</span>'}</div><p class="xs mut" style="margin:8px 0 0">Los avisos llegan a la oficina, que se encarga de pedir cita.</p></div>
+    <div class="card"><h3>Últimos viajes</h3>${viajes.map(t => `<div class="lin"><span class="iz"><span class="sm">${esc(t.desde)} → ${esc(t.hasta)}</span><br><span class="xs mut">${fecha(t.fecha)} · ${esc(nom(t.empleadoId))}</span></span><b class="num">${nf(kmT(t))} km</b></div>`).join('') || '<p class="mut sm">Sin viajes.</p>'}</div>
+    <div class="card"><h3>Últimos gastos</h3>${gas.map(g => `<div class="lin"><span class="iz"><span class="sm">${esc(g.tipo)}</span><br><span class="xs mut">${fecha(g.fecha)}${g.detalle ? ' · ' + esc(g.detalle) : ''}</span></span><b class="num">${eur(g.importe)}</b></div>`).join('') || '<p class="mut sm">Sin gastos.</p>'}</div></div>`;
+}
+
+/* ---------- Campo: Cuadrilla ---------- */
+function vCuadrilla(dev) {
+  const e = yo(); if (!esJefe(e)) return '<div class="card">Esta pantalla es para los encargados.</div>';
+  const q = cuad(e.cuadrillaId), hoy = hoyIso();
+  if (!S.form || !S.form.sel) abrirCuadrilla();
+  const f = S.form;
+  return `<div class="cwrap ${dev === 'tablet' ? 'estrecho' : ''}">
+    <div><div class="h1">${esc(q.nombre)}</div><div class="mut sm">Las horas de hoy, para todos de una vez.</div></div>
+    <div class="card"><div class="lbl" style="margin-top:0">Obra</div><div class="chips">${obrasDe(e).map(c => `<button class="chip ${f.obra === c ? 'on' : ''}" data-act="fq:obra:${c}">${esc(c)}<small>${esc(pnom(c))}</small></button>`).join('')}</div>
+      <div class="dosc" style="margin-top:12px"><div><div class="lbl">Horas</div><div class="stepper"><button data-act="fq:horas:-" aria-label="Menos">${svg('menos')}</button><span class="v num">${nh(f.horas)}</span><button data-act="fq:horas:+" aria-label="Más">${svg('mas')}</button></div></div>
+      <div><div class="lbl">Extra</div><div class="stepper"><button data-act="fq:extra:-" aria-label="Menos">${svg('menos')}</button><span class="v num">${nh(f.extra)}</span><button data-act="fq:extra:+" aria-label="Más">${svg('mas')}</button></div></div></div></div>
+    <div class="card"><div class="ctit"><h3>Quién ha venido</h3><span class="mut sm">${f.sel.length} de ${q.miembros.length}</span></div>
+      ${q.miembros.map(id => { const ya = D.partes.some(p => p.empleadoId === id && p.fecha === hoy), on = f.sel.includes(id); return `<button class="check ${on ? 'on' : ''}" data-act="fq:sel:${id}"><span class="cx">${on ? svg('check') : ''}</span><span style="flex:1">${esc(nom(id))}<br><span class="xs mut">${esc(cat(emp(id).categoria).nombre)}</span></span>${ya ? '<span class="bd ok">Apuntado</span>' : ''}</button>`; }).join('')}</div>
+    <button class="btn pri gr full" data-act="cuadrilla-ok">${svg('check', 20)}Apuntar a ${plural(f.sel.length, 'persona', 'personas')}</button>
+    <div class="nota">Cada uno sigue fichando su entrada y su salida. El encargado solo reparte las horas por obra. ¿O preferís que lo apunte todo el encargado?</div></div>`;
+}
+
+/* ---------- Campo: Tus datos ---------- */
+function vYo(dev) {
+  const e = yo(), q = cuad(e.cuadrillaId);
+  return `<div class="cwrap ${dev === 'tablet' ? 'estrecho' : ''}">
+    <div class="card fila"><div class="avatar" style="width:52px;height:52px;font-size:18px">${esc(e.nombre.split(' ').map(x => x[0]).join(''))}</div><div><b style="font-size:17px">${esc(e.nombre)}</b><br><span class="mut sm">${esc(cat(e.categoria).nombre)} · ${esc(q.nombre)}</span></div></div>
+    <div class="card"><div class="ctit"><h3>Qué se guarda de ti</h3>${svg('escudo')}</div>
+      <div class="lin"><span>Hora de entrada y de salida</span><span class="mut xs">la pide la ley · 4 años</span></div>
+      <div class="lin"><span>Horas en cada obra</span><span class="mut xs">para el coste de la obra</span></div>
+      <div class="lin"><span>Kilómetros del coche, si conduces</span><span class="mut xs">gastos del coche</span></div>
+      <div class="lin"><span><b>No</b> se guarda tu ubicación</span><span class="bd ok">Nunca</span></div>
+      <div class="lin"><span><b>No</b> se usa tu huella ni tu cara</span><span class="bd ok">Nunca</span></div></div>
+    <div class="card"><h3>Quién lo ve</h3>
+      <div class="lin"><span>Tú</span><span class="mut sm">todo lo tuyo</span></div>
+      <div class="lin"><span>Tu encargado</span><span class="mut sm">lo de su cuadrilla</span></div>
+      <div class="lin"><span>La oficina</span><span class="mut sm">todo, y corrige con motivo</span></div>
+      <div class="lin"><span>Tesorería</span><span class="mut sm">solo totales por obra, sin nombres</span></div></div>
+    <div class="nota">Si algo está mal, avisa a la oficina. Lo corrige y queda apuntado quién lo cambió, cuándo y por qué. <i>(A confirmar con vuestra asesoría.)</i></div>
+    <button class="btn full" data-act="hoja:personas">${svg('cambiar', 18)}Ser otra persona (solo en la demo)</button></div>`;
+}
+
+/* ---------- Oficina ---------- */
+function calcAvisos() {
+  const hoy = hoyIso(), av = [];
+  D.coches.forEach(c => {
+    [['ITV', c.itv], ['Seguro', c.seguro]].forEach(([q, f]) => { const d = diasEntre(hoy, f);
+      if (d < 0) av.push({ nivel:'bad', o:0, t:`<b>${q} caducada</b> del ${c.matricula} desde hace ${plural(-d, 'día', 'días')}`, a:`coche:${c.id}` });
+      else if (d <= 30) av.push({ nivel:d <= 10 ? 'bad' : 'warn', o:d <= 10 ? 1 : 2, t:`<b>${q}</b> del ${c.matricula} en ${plural(d, 'día', 'días')}`, a:`coche:${c.id}` }); });
+    const r = c.ultimaRevisionKm + c.revisionCadaKm - c.km;
+    if (r <= 1500) av.push({ nivel:r <= 0 ? 'bad' : 'warn', o:2, t:r <= 0 ? `<b>Revisión</b> del ${c.matricula} pasada por ${nf(-r)} km` : `<b>Revisión</b> del ${c.matricula} dentro de ${nf(r)} km`, a:`coche:${c.id}` });
+  });
+  const pend = D.partes.filter(p => !p.validado && p.fecha < lunes(hoy));
+  if (pend.length) { const s = pend.map(p => lunes(p.fecha)).sort()[0]; av.push({ nivel:'warn', o:3, t:`<b>Partes sin validar</b> de la semana del ${fecha(s)}: ${plural(new Set(pend.map(p => p.empleadoId)).size, 'persona', 'personas')}`, a:`partesem:${s}` }); }
+  if (laborable(hoy)) { const sin = D.empleados.filter(e => !jHoy(e.id)); if (sin.length) av.push({ nivel:'info', o:4, t:`<b>Sin fichar hoy:</b> ${sin.map(e => esc(e.nombre)).join(', ')}`, a:'tab:jornada' }); }
+  return av.sort((a, b) => a.o - b.o);
+}
+function barras(items, f) {
+  if (!items.length) return '<p class="mut sm">Sin datos.</p>';
+  const mx = Math.max(...items.map(i => i.v)) || 1;
+  return `<div class="barras">${items.map(i => `<div class="barra"><span class="nm">${esc(i.n)}</span><span class="pi"><span class="re" style="width:${Math.max(2, i.v / mx * 100)}%"></span></span><span class="ci">${f(i.v)}</span></div>`).join('')}</div>`;
+}
+function vResumen(dev) {
+  const hoy = hoyIso(), mes = hoy.slice(0, 7);
+  const trab = D.jornadas.filter(j => j.fecha === hoy && j.salida == null).length;
+  const pm = D.partes.filter(p => p.fecha.startsWith(mes)), tm = D.trayectos.filter(t => t.fecha.startsWith(mes));
+  const horas = suma(pm.map(horasP)), km = suma(tm.map(kmT)), coste = suma(pm.map(p => horasP(p) * costeHora(p.empleadoId)));
+  const pp = {}; pm.forEach(p => { pp[p.proyecto] = (pp[p.proyecto] || 0) + horasP(p); });
+  const items = Object.entries(pp).sort((a, b) => b[1] - a[1]).slice(0, dev === 'tablet' ? 7 : 5).map(([c, v]) => ({ n:`${c} · ${pnom(c)}`, v }));
+  const av = calcAvisos();
+  const avisos = `<div class="card"><h3>Avisos</h3>${av.map(a => `<button class="aviso ${a.nivel}" data-act="${a.a}"><span class="pu"></span><span>${a.t}</span></button>`).join('') || '<p class="mut">Todo en orden.</p>'}</div>`;
+  const graf = `<div class="card"><h3>Horas por obra en ${MESES[parse(hoy).getMonth()]}</h3>${barras(items, v => `${nf(v)} h`)}</div>`;
+  return `<div class="cwrap"><div class="kpis">
+      <div class="card kpi"><div class="e">Trabajando ahora</div><div class="v num">${trab}<span class="mut" style="font-size:14px"> de ${D.empleados.length}</span></div></div>
+      <div class="card kpi"><div class="e">Horas del mes</div><div class="v num">${nf(horas)}</div></div>
+      <div class="card kpi"><div class="e">Km del mes</div><div class="v num">${nf(km)}</div></div>
+      <div class="card kpi"><div class="e">Mano de obra</div><div class="v num">${eur(coste)}</div></div></div>
+    ${dev === 'tablet' ? `<div style="display:grid;grid-template-columns:1.1fr 1fr;gap:12px;align-items:start">${avisos}${graf}</div>` : avisos + graf}</div>`;
+}
+function bdFecha(s) { const d = diasEntre(hoyIso(), s); return d < 0 ? '<span class="bd bad">Caducada</span>' : d <= 10 ? `<span class="bd bad">${plural(d, 'día', 'días')}</span>` : d <= 30 ? `<span class="bd warn">${d} días</span>` : `<span class="bd gris">${fecha(s)}</span>`; }
+function bdRev(c) { const r = c.ultimaRevisionKm + c.revisionCadaKm - c.km; return r <= 0 ? '<span class="bd bad">Pasada</span>' : r <= 1500 ? `<span class="bd warn">${nf(r)} km</span>` : `<span class="bd gris">${nf(r)} km</span>`; }
+function vCoches(dev) {
+  const mes = hoyIso().slice(0, 7);
+  const kmMes = c => suma(D.trayectos.filter(t => t.cocheId === c.id && t.fecha.startsWith(mes)).map(kmT));
+  if (dev === 'tablet') return `<div class="cwrap"><div class="tcaja"><table class="tabla"><thead><tr><th>Matrícula</th><th>Vehículo</th><th>Conductor</th><th class="r">Km</th><th>ITV</th><th>Seguro</th><th>Revisión</th><th class="r">Km este mes</th></tr></thead><tbody>
+    ${D.coches.map(c => `<tr class="cel" data-act="coche:${c.id}" style="cursor:pointer"><td><b class="cod">${esc(c.matricula)}</b></td><td>${esc(c.vehiculo)}<div class="xs mut">${esc(c.propiedad)}</div></td><td>${c.conductorId ? esc(nom(c.conductorId)) : '<span class="mut">Libre</span>'}</td><td class="r">${nf(c.km)}</td><td>${bdFecha(c.itv)}</td><td>${bdFecha(c.seguro)}</td><td>${bdRev(c)}</td><td class="r">${nf(kmMes(c))}</td></tr>`).join('')}</tbody></table></div><p class="xs mut" style="margin:0">Las matrículas llevan vocales a propósito: así no coinciden con ningún coche de verdad.</p></div>`;
+  return `<div class="cwrap">${D.coches.map(c => `<button class="card" style="text-align:left;width:100%" data-act="coche:${c.id}"><div class="fila entre"><b class="cod" style="font-size:15px">${esc(c.matricula)}</b><span class="mut sm">${nf(c.km)} km</span></div><div class="mut sm">${esc(c.vehiculo)} · ${c.conductorId ? esc(nom(c.conductorId)) : 'libre'}</div><div class="fila" style="gap:6px;margin-top:8px;flex-wrap:wrap"><span class="xs mut">ITV</span>${bdFecha(c.itv)}<span class="xs mut">Seguro</span>${bdFecha(c.seguro)}<span class="xs mut">Rev.</span>${bdRev(c)}</div></button>`).join('')}</div>`;
+}
+function vCocheFicha(id, dev) {
+  const c = coche(id), mes = hoyIso().slice(0, 7);
+  const v = D.trayectos.filter(t => t.cocheId === id).sort((a, b) => b.fecha.localeCompare(a.fecha) || b.kmIni - a.kmIni);
+  const g = D.gastos.filter(x => x.cocheId === id).sort((a, b) => b.fecha.localeCompare(a.fecha));
+  const km = suma(v.filter(t => t.fecha.startsWith(mes)).map(kmT)), gm = suma(g.filter(x => x.fecha.startsWith(mes)).map(x => x.importe));
+  return `<div class="cwrap"><button class="enl sm" style="align-self:flex-start" data-act="coche:">${svg('izq', 16)} Coches</button>
+    <div class="card fila entre" style="flex-wrap:wrap"><div><span class="placa">${esc(c.matricula)}</span><div class="mut sm" style="margin-top:6px">${esc(c.vehiculo)} · ${esc(c.propiedad)} · ${c.conductorId ? 'lo lleva ' + esc(nom(c.conductorId)) : 'sin conductor fijo'}</div></div><div style="text-align:right"><div class="mut xs">Cuentakilómetros</div><b class="num" style="font-size:22px">${nf(c.km)} km</b></div></div>
+    <div class="kpis"><div class="card kpi"><div class="e">Km este mes</div><div class="v num">${nf(km)}</div></div><div class="card kpi"><div class="e">Gastos este mes</div><div class="v num">${eur(gm)}</div></div><div class="card kpi"><div class="e">Gasto por km</div><div class="v num">${km ? nf(gm / km, 2) + ' €' : '—'}</div></div><div class="card kpi"><div class="e">Viajes con obra</div><div class="v num">${v.filter(t => t.fecha.startsWith(mes) && t.proyecto).length}</div></div></div>
+    <div class="card"><h3>Papeles y revisiones</h3>
+      <div class="lin"><span>ITV <span class="mut sm">${fecha(c.itv)}</span></span><span class="fila" style="gap:8px">${bdFecha(c.itv)}<button class="btn peq" data-act="itv:${id}">Pasó la ITV</button></span></div>
+      <div class="lin"><span>Seguro <span class="mut sm">${fecha(c.seguro)}</span></span><span class="fila" style="gap:8px">${bdFecha(c.seguro)}<button class="btn peq" data-act="seguro:${id}">Renovado</button></span></div>
+      <div class="lin"><span>Revisión <span class="mut sm">cada ${nf(c.revisionCadaKm)} km</span></span><span class="fila" style="gap:8px">${bdRev(c)}<button class="btn peq" data-act="revision:${id}">Hecha</button></span></div></div>
+    <div style="display:grid;grid-template-columns:${dev === 'tablet' ? '1fr 1fr' : '1fr'};gap:12px;align-items:start">
+      <div class="card"><h3>Últimos viajes</h3>${v.slice(0, 6).map(t => `<div class="lin"><span class="iz"><span class="sm">${esc(t.desde)} → ${esc(t.hasta)}</span><br><span class="xs mut">${fecha(t.fecha)} · ${esc(nom(t.empleadoId))} · <span class="cod" style="font-size:11.5px">${esc(t.proyecto || '')}</span></span></span><b class="num">${nf(kmT(t))} km</b></div>`).join('')}</div>
+      <div class="card"><h3>Gastos</h3>${g.slice(0, 6).map(x => `<div class="lin"><span class="iz"><span class="sm">${esc(x.tipo)}</span><br><span class="xs mut">${fecha(x.fecha)}${x.detalle ? ' · ' + esc(x.detalle) : ''}</span></span><b class="num">${eur(x.importe)}</b></div>`).join('')}</div></div></div>`;
+}
+function vPartes(dev) {
+  const hoy = hoyIso();
+  if (!S.semOf) S.semOf = lunes(hoy);
+  const dias = [0,1,2,3,4].map(i => masDias(S.semOf, i));
+  const ps = D.partes.filter(p => p.fecha >= dias[0] && p.fecha <= dias[4]);
+  const sinV = ps.filter(p => !p.validado).length;
+  const estado = !ps.length ? '<span class="bd gris">Sin partes</span>' : sinV ? `<span class="bd warn">${plural(sinV, 'línea sin validar', 'líneas sin validar')}</span>` : '<span class="bd ok">Validada</span>';
+  const cab = `<div class="navsem"><button data-act="semO:-7" aria-label="Semana anterior">${svg('izq')}</button><div class="t">Semana del ${fecha(dias[0])} ${estado}</div><button data-act="semO:7" aria-label="Semana siguiente" ${dias[0] >= lunes(hoy) ? 'disabled' : ''}>${svg('der')}</button></div>`;
+  const pie = `<div class="fila" style="flex-wrap:wrap"><button class="btn pri" data-act="validar" ${sinV ? '' : 'disabled'}>${svg('check', 18)}Validar la semana</button><button class="btn" disabled title="En la versión de verdad, con vista previa antes de guardar">${svg('bajar', 18)}Importar su Excel</button></div><p class="xs mut" style="margin:0">Toca una casilla para cambiarla. Lo que cambia la oficina lleva ✎ y hay que volver a validarlo. <span style="color:var(--warn);font-weight:700">+1,5</span> son horas extra.</p>`;
+  if (dev === 'tablet') {
+    const filas = D.cuadrillas.map(q => `<tr class="grupo"><td colspan="7"><b>${esc(q.nombre)}</b> <span class="mut">· ${esc(coche(q.cocheId).matricula)} · ${q.apuntaEncargado ? 'apunta el encargado' : 'apunta cada uno'}</span></td></tr>` + q.miembros.map(eid => {
+      let t = 0;
+      const celdas = dias.map(d => { const ls = ps.filter(p => p.empleadoId === eid && p.fecha === d); t += suma(ls.map(horasP));
+        return `<td class="cel" data-act="parte:${eid}:${d}">${ls.length ? ls.map(p => `<div class="lp"><span class="cod" style="font-size:12px">${esc(p.proyecto)}</span> ${nh(p.horas)}${p.extra ? ` <span class="x">+${nh(p.extra)}</span>` : ''}${p.origen === 'Oficina' ? ' ✎' : ''}</div>`).join('') : `<span class="mut">${d > hoy ? '' : d === hoy ? 'hoy' : '—'}</span>`}</td>`; }).join('');
+      return `<tr><td style="white-space:nowrap">${esc(nom(eid))}<div class="xs mut">${esc(cat(emp(eid).categoria).nombre)}</div></td>${celdas}<td class="r"><b>${nh(t)}</b></td></tr>`; }).join('')).join('');
+    return `<div class="cwrap">${cab}<div class="tcaja"><table class="tabla"><thead><tr><th>Persona</th>${dias.map(d => `<th>${DC[parse(d).getDay()]} ${parse(d).getDate()}</th>`).join('')}<th class="r">Total</th></tr></thead><tbody>${filas}</tbody></table></div>${pie}</div>`;
+  }
+  const bloques = D.cuadrillas.map(q => `<div class="card"><div class="ctit"><h3>${esc(q.nombre)}</h3><span class="xs mut">${dias.map(d => DC[parse(d).getDay()][0]).join(' · ')}</span></div>${q.miembros.map(eid => `<div class="minirej" style="margin-bottom:5px"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(nom(eid))}</span>${dias.map(d => { const ls = ps.filter(p => p.empleadoId === eid && p.fecha === d); const h = suma(ls.map(horasP)); return `<button class="c ${!ls.length ? '' : ls.every(p => p.validado) ? 'v' : 'p'}" data-act="parte:${eid}:${d}" aria-label="${esc(nom(eid))} ${fecha(d)}">${ls.length ? nh(h) : d > hoy ? '' : '·'}</button>`; }).join('')}</div>`).join('')}</div>`).join('');
+  return `<div class="cwrap">${cab}${pie}${bloques}<p class="xs mut" style="margin:0">Verde: validado. Naranja: pendiente.</p></div>`;
+}
+function vJornada(dev) {
+  const hoy = hoyIso(); if (!S.dia) S.dia = hoy;
+  const d = S.dia, js = D.jornadas.filter(j => j.fecha === d);
+  const filas = D.empleados.map(e => {
+    const j = js.find(x => x.empleadoId === e.id);
+    let est;
+    if (!j) est = !laborable(d) ? '<span class="bd gris">Festivo</span>' : '<span class="bd warn">Sin fichar</span>';
+    else est = j.salida == null ? (d === hoy ? '<span class="bd info">Trabajando</span>' : '<span class="bd bad">Sin salida</span>') : j.correcciones.length ? '<span class="bd gris">Corregida</span>' : '<span class="bd ok">Completa</span>';
+    const hist = j && j.correcciones.length ? j.correcciones.map(c => `<div class="hist">✎ <b>${esc(c.cuando)}</b> · ${esc(c.quien)}: ${hm(c.antes.entrada)}–${hm(c.antes.salida)} → ${hm(c.despues.entrada)}–${hm(c.despues.salida)}. «${esc(c.motivo)}»</div>`).join('') : '';
+    const horas = j && minT(j) != null ? nh(minT(j) / 60) + ' h' : '—';
+    if (dev === 'tablet') return `<tr><td><span style="white-space:nowrap">${esc(e.nombre)}</span>${hist}</td><td class="r">${j ? hm(j.entrada) : '—'}</td><td class="r">${j ? hm(j.salida) : '—'}</td><td class="r opc">${j ? j.pausa + ' min' : '—'}</td><td class="r">${horas}</td><td class="sm opc">${j ? esc(j.origen) : '—'}</td><td>${est}</td><td><button class="enl sm" data-act="corregir:${e.id}">${j ? 'Corregir' : 'Apuntar'}</button></td></tr>`;
+    return `<div class="lin" style="flex-wrap:wrap"><span class="iz" style="flex:1"><b class="sm">${esc(e.nombre)}</b><br><span class="xs mut">${j ? `${hm(j.entrada)} – ${hm(j.salida)} · ${horas}` : '—'}</span></span><span class="fila" style="gap:8px">${est}<button class="enl sm" data-act="corregir:${e.id}">${j ? 'Corregir' : 'Apuntar'}</button></span>${hist ? `<div style="width:100%">${hist}</div>` : ''}</div>`;
+  }).join('');
+  const nav = `<div class="navsem"><button data-act="dia:-1" aria-label="Día anterior">${svg('izq')}</button><div class="t">${diaLargo(d)} <span class="mut sm">· ${js.length} de ${D.empleados.length} fichados</span></div><button data-act="dia:1" aria-label="Día siguiente" ${d >= hoy ? 'disabled' : ''}>${svg('der')}</button></div>`;
+  const nota = `<div class="nota"><b>Lo apuntado no se borra.</b> Si la oficina corrige una hora, se guarda lo que había, quién lo cambió, cuándo y por qué. Así lo pide la ley para el registro de jornada, que se guarda 4 años y puede pedir la Inspección. <i>En la demo no es todavía el registro legal.</i></div>`;
+  const tabla = dev === 'tablet' ? `<div class="tcaja"><table class="tabla"><thead><tr><th>Persona</th><th class="r">Entrada</th><th class="r">Salida</th><th class="r opc">Pausa</th><th class="r">Trabajado</th><th class="opc">Cómo se apuntó</th><th>Estado</th><th></th></tr></thead><tbody>${filas}</tbody></table></div>` : `<div class="card">${filas}</div>`;
+  return `<div class="cwrap">${nav}${tabla}<div class="fila"><button class="btn peq" data-act="csv-jornada">${svg('bajar', 16)}Listado del mes para la Inspección</button></div>${nota}</div>`;
+}
+function resumenObras(mes) {
+  const r = {}; const f = c => r[c] || (r[c] = { c, h:0, x:0, ch:0, km:0 });
+  D.partes.filter(p => p.fecha.startsWith(mes)).forEach(p => { const o = f(p.proyecto); o.h += p.horas; o.x += p.extra || 0; o.ch += horasP(p) * costeHora(p.empleadoId); });
+  D.trayectos.filter(t => t.fecha.startsWith(mes) && t.proyecto).forEach(t => { f(t.proyecto).km += kmT(t); });
+  return Object.values(r).map(o => ({ ...o, ck:o.km * D.costeKm, tot:o.ch + o.km * D.costeKm })).sort((a, b) => b.tot - a.tot);
+}
+function vObras(dev) {
+  if (!S.mes) S.mes = hoyIso().slice(0, 7);
+  const fs = resumenObras(S.mes), t = k => suma(fs.map(f => f[k]));
+  const nav = `<div class="navsem"><button data-act="mes:-1" aria-label="Mes anterior">${svg('izq')}</button><div class="t">${nombreMes(S.mes)}</div><button data-act="mes:1" aria-label="Mes siguiente" ${S.mes >= hoyIso().slice(0, 7) ? 'disabled' : ''}>${svg('der')}</button></div>`;
+  const acc = `<div class="fila" style="flex-wrap:wrap"><button class="btn pri" data-act="hoja:export">${svg('bajar', 18)}Para Tesorería</button><span class="xs mut">Mano de obra a su precio por categoría · kilómetros a ${nf(D.costeKm, 2)} €/km</span></div>`;
+  if (dev === 'tablet') return `<div class="cwrap">${nav}<div class="tcaja"><table class="tabla"><thead><tr><th>Obra</th><th>Nombre</th><th class="r">Horas</th><th class="r">Extra</th><th class="r">Mano de obra</th><th class="r">Km</th><th class="r">Coste km</th><th class="r">Total</th></tr></thead><tbody>
+    ${fs.map(f => `<tr><td><b class="cod">${esc(f.c)}</b></td><td>${esc(pnom(f.c))}<div class="xs mut">${esc((proy(f.c) || {}).tipo || '')}</div></td><td class="r">${nh(f.h)}</td><td class="r">${f.x ? nh(f.x) : '—'}</td><td class="r">${eur(f.ch)}</td><td class="r">${nf(f.km)}</td><td class="r">${eur(f.ck)}</td><td class="r"><b>${eur(f.tot)}</b></td></tr>`).join('')}</tbody>
+    <tfoot><tr><td colspan="2">Total</td><td class="r">${nh(t('h'))}</td><td class="r">${nh(t('x'))}</td><td class="r">${eur(t('ch'))}</td><td class="r">${nf(t('km'))}</td><td class="r">${eur(t('ck'))}</td><td class="r">${eur(t('tot'))}</td></tr></tfoot></table></div>${acc}</div>`;
+  return `<div class="cwrap">${nav}${acc}<div class="card fila entre"><span class="mut">Total del mes</span><b class="num" style="font-size:19px">${eur(t('tot'))}</b></div>${fs.map(f => `<div class="card" style="padding:12px 14px"><div class="fila entre"><b class="cod">${esc(f.c)}</b><b class="num">${eur(f.tot)}</b></div><div class="sm">${esc(pnom(f.c))}</div><div class="xs mut" style="margin-top:3px">${nh(f.h + f.x)} h · ${eur(f.ch)} · ${nf(f.km)} km · ${eur(f.ck)}</div></div>`).join('')}</div>`;
+}
+function filasTesoreria(mes) {
+  const a = {}; const f = (p, d) => a[p + '|' + d] || (a[p + '|' + d] = { p, d, h:0, x:0, imp:0, km:0 });
+  D.partes.filter(p => p.fecha.startsWith(mes)).forEach(p => { const o = f(p.proyecto, p.fecha); o.h += p.horas; o.x += p.extra || 0; o.imp += horasP(p) * costeHora(p.empleadoId); });
+  D.trayectos.filter(t => t.fecha.startsWith(mes) && t.proyecto).forEach(t => { f(t.proyecto, t.fecha).km += kmT(t); });
+  return Object.values(a).sort((x, y) => x.d.localeCompare(y.d) || x.p.localeCompare(y.p));
+}
+
+/* ---------- Hojas ---------- */
+function vHoja(dev) {
+  const h = S.hoja, e = S.rol === 'campo' ? yo() : null;
+  let tit = '', cuerpo = '';
+  if (h.tipo === 'empezar') {
+    const f = S.form;
+    tit = 'Empezar la jornada';
+    cuerpo = `<div><div class="lbl">¿Dónde empiezas?</div><div class="chips">${obrasDe(e).map(c => `<button class="chip ${f.obra === c ? 'on' : ''}" data-act="f:obra:${c}">${esc(c)}<small>${esc(pnom(c))}</small></button>`).join('')}</div></div>
+      <div><div class="lbl">¿Con qué coche?</div><div class="chips">${[miCoche(e), ...D.coches.filter(c => c !== miCoche(e)).slice(0, 2)].filter(Boolean).map(c => `<button class="chip ${f.coche === c.id ? 'on' : ''}" data-act="f:coche:${c.id}">${esc(c.matricula)}<small>${esc(c.vehiculo)}</small></button>`).join('')}<button class="chip ${!f.coche ? 'on' : ''}" data-act="f:coche:">Sin coche<small>voy con otro</small></button></div></div>
+      ${f.coche ? `<div><div class="lbl">Kilómetros del cuentakilómetros</div><div class="fila"><input class="inp num" inputmode="numeric" data-in="km" value="${esc(f.km)}" aria-label="Kilómetros"><button class="btn" data-act="cam:odo-ini" aria-label="Leer con la cámara">${svg('camara', 20)}</button></div></div>` : ''}
+      <button class="btn pri gr full" data-act="empezar">${svg('play', 20)}Empezar a las ${hm(ahoraMin())}</button><p class="xs mut" style="text-align:center;margin:-4px 0 0">No se usa tu ubicación.</p>`;
+  } else if (h.tipo === 'fichar') {
+    const j = jHoy(e.id), act = j.tramos ? j.tramos[j.tramos.length - 1].proyecto : sugerida(e);
+    tit = `Ahora en ${act}`;
+    cuerpo = `<div><div class="lbl">¿Te vas a otra obra? Tócala y empieza a contar allí.</div><div class="chips">${obrasDe(e).filter(c => c !== act).map(c => `<button class="chip" data-act="cambiar:${c}">${esc(c)}<small>${esc(pnom(c))}</small></button>`).join('')}</div></div>
+      <button class="btn nar gr full" data-act="terminar-ver">${svg('stop', 18)}Terminar la jornada</button>`;
+  } else if (h.tipo === 'terminar') {
+    const j = jHoy(e.id), f = S.form;
+    tit = 'Terminar la jornada';
+    cuerpo = `<div class="dosc"><label class="campo">Entrada<input type="time" value="${hm(j.entrada)}" disabled></label><label class="campo">Salida<input type="time" value="${hm(f.salida)}" data-chg="salida"></label></div>
+      <div><div class="lbl">Pausa</div><div class="chips">${[0, 30, 45, 60].map(p => `<button class="chip ${f.pausa === p ? 'on' : ''}" data-act="f:pausa:${p}">${p} min</button>`).join('')}</div></div>
+      <div><div class="lbl">Horas en cada obra <span style="font-weight:400">(salen de cuándo cambiaste de obra)</span></div>
+      ${Object.entries(f.rep).map(([c, v]) => `<div class="lin"><span class="iz"><span class="cod">${esc(c)}</span><br><span class="xs mut">${esc(pnom(c))}</span></span><div class="stepper"><button data-act="rep:${c}:-" aria-label="Menos">${svg('menos')}</button><span class="v num">${nh(v)}</span><button data-act="rep:${c}:+" aria-label="Más">${svg('mas')}</button></div></div>`).join('')}</div>
+      ${j.cocheId ? `<div><div class="lbl">Km al terminar · ${esc(coche(j.cocheId).matricula)}, salió con ${nf(j.kmIni)}</div><div class="fila"><input class="inp num" inputmode="numeric" data-in="kmFin" value="${esc(f.kmFin)}" aria-label="Kilómetros al terminar"><button class="btn" data-act="cam:odo-fin" aria-label="Leer con la cámara">${svg('camara', 20)}</button></div></div>` : ''}
+      <p class="xs mut" style="margin:0">En la demo te proponemos la salida a la hora normal para que se vea un día completo. En la de verdad sería la hora real.</p>
+      <button class="btn ok gr full" data-act="terminar">${svg('check', 20)}Confirmar y enviar</button>`;
+  } else if (h.tipo === 'personas') {
+    tit = '¿Quién quieres ser?';
+    cuerpo = `<p class="sm mut" style="margin:0">En la versión de verdad, cada uno entra con su usuario.</p>${D.cuadrillas.map(q => `<div><div class="lbl">${esc(q.nombre)}</div>${q.miembros.map(id => `<button class="check" data-act="persona:${id}"><span style="flex:1">${esc(nom(id))}<br><span class="xs mut">${esc(cat(emp(id).categoria).nombre)}</span></span>${esJefe(emp(id)) ? '<span class="bd info">Encargado</span>' : ''}${svg('der', 18)}</button>`).join('')}</div>`).join('')}`;
+  } else if (h.tipo === 'parte') {
+    const ls = D.partes.filter(p => p.empleadoId === h.emp && p.fecha === h.fecha);
+    tit = `${nom(h.emp)} · ${DC[parse(h.fecha).getDay()]} ${parse(h.fecha).getDate()}`;
+    cuerpo = [0, 1, 2].map(i => { const p = ls[i]; return `<div style="display:grid;grid-template-columns:1.6fr .7fr .7fr;gap:8px"><label class="campo">Obra ${i + 1}<select data-pp="${i}"><option value="">—</option>${D.proyectos.map(x => `<option value="${x.codigo}" ${p && p.proyecto === x.codigo ? 'selected' : ''}>${x.codigo} · ${esc(x.nombre)}</option>`).join('')}</select></label><label class="campo">Horas<input type="number" min="0" step="0.25" data-ph="${i}" value="${p ? p.horas : ''}"></label><label class="campo">Extra<input type="number" min="0" step="0.25" data-px="${i}" value="${p && p.extra ? p.extra : ''}"></label></div>`; }).join('') + `<button class="btn pri full" data-act="parte-ok">Guardar</button><p class="xs mut" style="margin:0">Queda marcado con ✎ y hay que volver a validarlo.</p>`;
+  } else if (h.tipo === 'corregir') {
+    const j = D.jornadas.find(x => x.empleadoId === h.emp && x.fecha === S.dia);
+    tit = `${j ? 'Corregir' : 'Apuntar'} · ${nom(h.emp)}`;
+    cuerpo = `<p class="sm mut" style="margin:0">${diaLargo(S.dia)}. ${j ? `Ahora: ${hm(j.entrada)} – ${hm(j.salida)}.` : 'No hay nada apuntado.'}</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px"><label class="campo">Entrada<input type="time" data-c="entrada" value="${hm(j ? j.entrada : 450)}"></label><label class="campo">Salida<input type="time" data-c="salida" value="${j && j.salida != null ? hm(j.salida) : ''}"></label><label class="campo">Pausa<input type="number" min="0" step="5" data-c="pausa" value="${j ? j.pausa : 30}"></label></div>
+      <label class="campo">Motivo (obligatorio)<textarea data-c="motivo" placeholder="Por ejemplo: se le olvidó fichar la salida; lo confirma el encargado."></textarea></label>
+      <button class="btn pri full" data-act="corregir-ok">Guardar con su motivo</button><p class="xs mut" style="margin:0">Lo que había se guarda. Queda quién lo cambió, cuándo y por qué.</p>`;
+  } else if (h.tipo === 'export') {
+    const fs = filasTesoreria(S.mes || hoyIso().slice(0, 7));
+    tit = 'Archivo para Tesorería';
+    cuerpo = `<div class="fila" style="flex-wrap:wrap;gap:6px"><span class="bd ok">Sin nombres de personas</span><span class="bd info">Por número de obra</span><span class="bd gris">${plural(fs.length, 'fila', 'filas')}</span></div>
+      <div class="tcaja" style="box-shadow:none;border:1px solid var(--line)"><table class="tabla" style="font-size:12.5px"><thead><tr><th>Fecha</th><th>Obra</th><th class="r">Horas</th><th class="r">Extra</th><th class="r">Importe</th><th class="r">Km</th></tr></thead><tbody>${fs.slice(-8).map(f => `<tr><td>${fecha(f.d).slice(0, 5)}</td><td class="cod" style="font-size:12px">${esc(f.p)}</td><td class="r">${nh(f.h)}</td><td class="r">${f.x ? nh(f.x) : ''}</td><td class="r">${eur(f.imp)}</td><td class="r">${f.km || ''}</td></tr>`).join('')}</tbody></table></div>
+      <p class="sm" style="margin:0">Así lo puede leer el programa de Tesorería <b>sin pedir otro Excel</b>, y los datos de cada persona no salen de aquí.</p>
+      <button class="btn pri full" data-act="csv-tesoreria">${svg('bajar', 18)}Descargar (datos inventados)</button>`;
+  }
+  return `<div class="velo" data-act="cerrar-fondo"><div class="hoja" role="dialog" aria-modal="true" aria-label="${esc(tit)}"><div class="asa"></div><div class="cab"><b>${esc(tit)}</b><button class="icbtn" data-act="cerrar" aria-label="Cerrar">${svg('x')}</button></div><div class="pila">${cuerpo}</div></div></div>`;
+}
+
+/* ---------- Cámara simulada ---------- */
+function vCamara() {
+  const c = S.camara, ticket = c.para === 'ticket';
+  const e = S.rol === 'campo' ? yo() : null, j = e && jHoy(e.id), ch = e && (miCoche(e) || (j && j.cocheId && coche(j.cocheId)));
+  const kmLeido = c.para === 'odo-fin' ? S.form.kmFin : c.para === 'odo-ini' ? S.form.km : ch ? ch.km : 0;
+  if (!c.valor) c.valor = ticket ? { litros:31.4, importe:46.79 } : { km:Number(kmLeido) || 0 };
+  const objeto = ticket ? `<div class="papel">ESTACIÓN DE SERVICIO<br>-------------------<br>${fecha(hoyIso())}  ${hm(ahoraMin())}<br>GASÓLEO A<br>LITROS ......  ${nf(c.valor.litros, 2)}<br>PRECIO ......  1,49 €/L<br>-------------------<br><b>TOTAL ....... ${nf(c.valor.importe, 2)} €</b><br>TARJETA EMPRESA</div>` : `<div class="odo">${String(c.valor.km).padStart(6, '0')}<small>KM</small></div>`;
+  let pie;
+  if (c.fase === 'enfoca') pie = `<div class="xs" style="opacity:.8">${ticket ? 'Encuadra el ticket dentro del marco' : 'Encuadra el cuentakilómetros'}</div><button class="disparo" data-act="disparar" aria-label="Hacer la foto"></button>`;
+  else if (c.fase === 'lee') pie = `<div class="sm">Leyendo…</div>`;
+  else pie = `<div class="res anim"><b>${ticket ? `He leído: ${nf(c.valor.importe, 2)} € · ${nf(c.valor.litros, 2)} litros` : `He leído: ${nf(c.valor.km)} km`}</b><div class="xs mut" style="margin:4px 0 10px">En la demo no se lee nada de verdad: la cifra es inventada.</div><div class="dosc"><button class="btn" data-act="cam-repetir">Repetir</button><button class="btn pri" data-act="cam-usar">${ticket ? 'Guardar gasto' : 'Usar'}</button></div></div>`;
+  return `<div class="cam"><div class="top"><button data-act="cam-cerrar" aria-label="Cerrar la cámara">${svg('x')}</button><span>${ticket ? 'Foto del ticket' : 'Foto del cuentakilómetros'}</span><span style="width:22px"></span></div>
+    <div class="visor">${objeto}<div class="marco"></div>${c.fase === 'lee' ? '<div class="scan"></div>' : ''}</div><div class="pie">${pie}</div></div>`;
+}
+
+/* ---------- Panel ---------- */
+function vGuia(enHoja) {
+  const cont = PREGUNTAS.filter(p => (RESP[p.id] || '').trim()).length;
+  const ctrl = `<div class="ctrl"><div class="fila"><span>Ver como</span><div class="seg">${[['empleado','Empleado'],['encargado','Encargado'],['oficina','Oficina']].map(([k, n]) => `<button class="${rolVista() === k ? 'on' : ''}" data-act="ver-como:${k}">${n}</button>`).join('')}</div></div>
+    ${S.modo === 'marco' ? `<div class="fila"><span>En</span><div class="seg">${[['movil','Móvil'],['tablet','Tablet']].map(([k, n]) => `<button class="${S.device === k ? 'on' : ''}" data-act="device:${k}">${n}</button>`).join('')}</div></div>` : ''}</div>`;
+  let lista;
+  if (S.panel === 'funciones') {
+    let g0 = '';
+    lista = FEATS.map((f, i) => { const g = f.g !== g0 ? `<div class="ggrupo">${f.g === 'movil' ? 'En el móvil · empleado y encargado' : 'En la tablet · oficina'}</div>` : ''; g0 = f.g;
+      return `${g}<button class="gitem ${S.feat === i ? 'on' : ''}" data-act="ver:${i}"><span class="n">${i + 1}</span><span class="tt">${esc(f.t)}</span><span class="ver">Ver ›</span></button>`; }).join('');
+  } else {
+    const grupos = [...new Set(PREGUNTAS.map(p => p.grupo))];
+    lista = `<p class="sm mut" style="margin:8px 0 4px">Lo que no sepáis, en blanco: lo vemos juntos. Se guarda en este navegador.</p><div class="gacc"><button class="btn peq pri" data-act="copiar">Copiar respuestas</button><button class="btn peq" data-act="bajar-resp">${svg('bajar', 15)}Descargar</button></div>` +
+      grupos.map(g => `<div class="ggrupo">${esc(g)}</div>${PREGUNTAS.filter(p => p.grupo === g).map(p => `<div class="gq" style="margin-top:6px"><p>${esc(p.texto)}</p><textarea data-resp="${p.id}" rows="2" placeholder="Vuestra respuesta">${esc(RESP[p.id] || '')}</textarea></div>`).join('')}`).join('');
+  }
+  const f = S.feat != null && S.panel === 'funciones' ? FEATS[S.feat] : null;
+  const q = f ? `<div class="gq"><div class="tit">Sobre esto, os preguntamos</div><p>${esc(PREG[f.q].texto)}</p><textarea data-resp="${f.q}" rows="2" placeholder="Vuestra respuesta (se guarda en este navegador)">${esc(RESP[f.q] || '')}</textarea></div>` : '';
+  return `${enHoja ? `<div class="cab"><div class="eyebrow">Explorar la app</div><button class="icbtn" data-act="g-cerrar" aria-label="Cerrar">${svg('x')}</button></div>` : '<div class="eyebrow">Explorar la app</div>'}
+    <h2>Toca lo que quieras</h2><p class="gintro">${S.modo === 'marco' ? 'Abajo tienes las pestañas y el botón de fichar en el centro. O salta directamente a cada punto de la lista:' : 'Salta a cada punto de la lista, o usa la app tal cual:'}</p>
+    ${ctrl}<div class="gtabs"><button class="${S.panel === 'funciones' ? 'on' : ''}" data-act="panel:funciones">Funciones</button><button class="${S.panel === 'preguntas' ? 'on' : ''}" data-act="panel:preguntas" data-cuenta-preg>Preguntas (${cont}/${PREGUNTAS.length})</button></div>
+    <div class="glist">${lista}</div>${q}<div class="gpie">Propuesta de diseño ${VERSION} · datos inventados · nada sale de este navegador</div>`;
+}
+function rolVista() { return S.rol === 'oficina' ? 'oficina' : esJefe(yo()) ? 'encargado' : 'empleado'; }
+function textoRespuestas() {
+  return `Respuestas a la propuesta «Tajo» ${VERSION} (${fecha(hoyIso())})\n\n` + [...new Set(PREGUNTAS.map(p => p.grupo))].map(g => `== ${g} ==\n` + PREGUNTAS.filter(p => p.grupo === g).map(p => `${p.id.slice(1)}. ${p.texto}\n→ ${(RESP[p.id] || '').trim() || '(sin contestar)'}`).join('\n\n')).join('\n\n');
+}
+
+/* ================= Acciones ================= */
+let toastT;
+function toast(t) { S.toast = t; clearTimeout(toastT); toastT = setTimeout(() => { S.toast = null; const el = document.querySelector('#device .toast'); if (el) el.remove(); }, 2600); }
+function descargar(nombre, texto, tipo) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([texto], { type:tipo })); a.download = nombre;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800);
+}
+const csv = filas => '﻿' + filas.map(f => f.map(v => { const s = String(v == null ? '' : v); return /[;"\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }).join(';')).join('\r\n');
+const dec = n => (Math.round(n * 100) / 100).toFixed(2).replace('.', ',');
+
+function act(cadena, el) {
+  const [a, b, c] = cadena.split(':');
+  const e = S.rol === 'campo' ? yo() : null;
+  switch (a) {
+    case 'tab': S.tab = b; S.hoja = null; S.cocheVista = null; if (b === 'cuadrilla') abrirCuadrilla(); break;
+    case 'fab': { const est = estadoHoy(e.id); if (est === 'sin') abrirEmpezar(); else if (est === 'trabajando') S.hoja = { tipo:'fichar' }; else { S.tab = 'hoy'; } break; }
+    case 'hoja': S.hoja = { tipo:b }; break;
+    case 'cerrar': S.hoja = null; break;
+    case 'cerrar-fondo': S.hoja = null; break;
+    case 'f': S.form[b] = b === 'pausa' ? Number(c) : c;
+      if (b === 'coche') { const ch = coche(c); S.form.km = ch ? ch.km : ''; }
+      if (b === 'pausa') { const j = jHoy(e.id); S.form.rep = repartir(j, S.form.salida, S.form.pausa); }
+      break;
+    case 'rep': S.form.rep[b] = Math.max(0, (S.form.rep[b] || 0) + (c === '+' ? .25 : -.25)); break;
+    case 'empezar': {
+      const km = Number(S.form.km);
+      if (S.form.coche && !(km > 0)) { toast('Pon los km del cuentakilómetros.'); break; }
+      const ent = ahoraMin(), q = cuad(e.cuadrillaId);
+      const j = { id:nid('j'), empleadoId:e.id, fecha:hoyIso(), entrada:ent, salida:null, pausa:30, origen:q && q.apuntaEncargado ? 'Encargado' : 'Móvil', correcciones:[], tramos:[{ proyecto:S.form.obra, desde:ent }], demo:true };
+      if (S.form.coche) { j.cocheId = S.form.coche; j.kmIni = km; }
+      D.jornadas.push(j); S.hoja = null; if (S.offline) S.pendientes++;
+      guardar(); toast(`Empezada a las ${hm(ent)} en ${S.form.obra}.`); break;
+    }
+    case 'cambiar': { const j = jHoy(e.id); j.tramos = j.tramos || [{ proyecto:sugerida(e), desde:j.entrada }]; j.tramos.push({ proyecto:b, desde:Math.max(ahoraMin(), j.tramos[j.tramos.length - 1].desde + 1) }); S.hoja = null; if (S.offline) S.pendientes++; guardar(); toast(`Ahora en ${b}.`); break; }
+    case 'terminar-ver': abrirTerminar(); break;
+    case 'terminar': {
+      const j = jHoy(e.id), f = S.form;
+      if (f.salida == null || f.salida <= j.entrada) { toast('La salida tiene que ser después de la entrada.'); break; }
+      const ls = Object.entries(f.rep).filter(([, h]) => h > 0);
+      if (!ls.length) { toast('Pon las horas de al menos una obra.'); break; }
+      if (j.cocheId && !(Number(f.kmFin) > j.kmIni)) { toast('Los km al terminar tienen que ser más que al salir.'); break; }
+      j.salida = f.salida; j.pausa = f.pausa; j.demo = true;
+      D.partes = D.partes.filter(p => !(p.empleadoId === e.id && p.fecha === j.fecha));
+      let norm = 8;
+      ls.forEach(([p, h]) => { const n = Math.min(h, norm); norm -= n; D.partes.push({ id:nid('p'), empleadoId:e.id, fecha:j.fecha, proyecto:p, horas:n, extra:h - n, validado:false, origen:j.origen, demo:true }); });
+      if (j.cocheId) { const kmFin = Number(f.kmFin), prin = ls.slice().sort((x, y) => y[1] - x[1])[0][0];
+        const t = { id:nid('t'), fecha:j.fecha, cocheId:j.cocheId, empleadoId:e.id, desde:'Nave', hasta:ls.map(([p]) => pnom(p)).join(' y ') + ' y vuelta', kmIni:j.kmIni, kmFin, proyecto:prin };
+        D.trayectos.push(t); j.trayectoId = t.id; const ch = coche(j.cocheId); if (kmFin > ch.km) ch.km = kmFin; }
+      S.hoja = null; if (S.offline) S.pendientes++; guardar(); toast(S.offline ? 'Guardado en el móvil: se enviará al volver la señal.' : 'Enviado a la oficina.'); break;
+    }
+    case 'deshacer': { const j = jHoy(e.id); if (!j) break; D.partes = D.partes.filter(p => !(p.empleadoId === e.id && p.fecha === j.fecha && p.demo));
+      if (j.trayectoId) { D.trayectos = D.trayectos.filter(t => t.id !== j.trayectoId); const ch = coche(j.cocheId); ch.km = Math.max(j.kmIni, ...D.trayectos.filter(t => t.cocheId === ch.id).map(t => t.kmFin)); }
+      D.jornadas = D.jornadas.filter(x => x !== j); guardar(); toast('Deshecho. Puedes volver a empezar.'); break; }
+    case 'online': S.offline = false; toast(S.pendientes ? `Señal de vuelta: ${plural(S.pendientes, 'apunte enviado', 'apuntes enviados')}.` : 'Señal de vuelta.'); S.pendientes = 0; break;
+    case 'semC': S.semCampo = masDias(S.semCampo, Number(b)); break;
+    case 'semO': S.semOf = masDias(S.semOf, Number(b)); break;
+    case 'dia': S.dia = masDias(S.dia, Number(b)); if (S.dia > hoyIso()) S.dia = hoyIso(); break;
+    case 'mes': S.mes = masMes(S.mes, Number(b)); break;
+    case 'fq': { const f = S.form;
+      if (b === 'obra') f.obra = c;
+      else if (b === 'sel') f.sel = f.sel.includes(c) ? f.sel.filter(x => x !== c) : [...f.sel, c];
+      else f[b] = Math.max(0, f[b] + (c === '+' ? (b === 'horas' ? .5 : .5) : -.5));
+      break; }
+    case 'cuadrilla-ok': { const f = S.form; if (!f.sel.length) { toast('Marca al menos a una persona.'); break; } if (!(f.horas + f.extra > 0)) { toast('Pon las horas.'); break; }
+      const hoy = hoyIso(); D.partes = D.partes.filter(p => !(f.sel.includes(p.empleadoId) && p.fecha === hoy));
+      f.sel.forEach(id => D.partes.push({ id:nid('p'), empleadoId:id, fecha:hoy, proyecto:f.obra, horas:f.horas, extra:f.extra, validado:false, origen:'Encargado', demo:true }));
+      if (S.offline) S.pendientes++; guardar(); toast(`Apuntadas ${nh(f.horas + f.extra)} h en ${f.obra} a ${plural(f.sel.length, 'persona', 'personas')}.`); break; }
+    case 'persona': S.persona = b; S.hoja = null; S.tab = 'hoy'; S.form = {}; break;
+    case 'cam': abrirCamara(b); break;
+    case 'disparar': S.camara.fase = 'lee'; after(1400, () => { if (S.camara) { S.camara.fase = 'listo'; render(); } }); break;
+    case 'cam-repetir': clearT(); S.camara.fase = 'enfoca'; break;
+    case 'cam-cerrar': clearT(); S.camara = null; break;
+    case 'cam-usar': { const cm = S.camara; clearT(); S.camara = null;
+      if (cm.para === 'ticket') { const j = jHoy(e.id), ch = miCoche(e) || (j && j.cocheId && coche(j.cocheId)); D.gastos.push({ id:nid('g'), cocheId:ch.id, fecha:hoyIso(), tipo:'Combustible', importe:cm.valor.importe, detalle:`${nf(cm.valor.litros, 1)} litros · foto del ticket` }); guardar(); toast('Gasto guardado con la foto del ticket.'); }
+      else if (cm.para === 'odo-ini') S.form.km = cm.valor.km;
+      else if (cm.para === 'odo-fin') S.form.kmFin = cm.valor.km;
+      else toast(`Cuentakilómetros: ${nf(cm.valor.km)} km.`);
+      break; }
+    case 'coche': S.cocheVista = b || null; S.tab = 'coches'; S.rol = 'oficina'; break;
+    case 'itv': { const ch = coche(b); ch.itv = masDias(hoyIso(), 365); guardar(); toast(`ITV apuntada. La próxima, el ${fecha(ch.itv)}.`); break; }
+    case 'seguro': { const ch = coche(b); ch.seguro = masDias(ch.seguro > hoyIso() ? ch.seguro : hoyIso(), 365); guardar(); toast(`Seguro hasta el ${fecha(ch.seguro)}.`); break; }
+    case 'revision': { const ch = coche(b); ch.ultimaRevisionKm = ch.km; guardar(); toast(`Revisión apuntada a los ${nf(ch.km)} km.`); break; }
+    case 'partesem': S.tab = 'partes'; S.semOf = b; break;
+    case 'validar': { const fin = masDias(S.semOf, 6); let n = 0; D.partes.forEach(p => { if (p.fecha >= S.semOf && p.fecha <= fin && !p.validado) { p.validado = true; n++; } }); guardar(); toast(`${plural(n, 'línea validada', 'líneas validadas')}. Ya pueden ir a Tesorería.`); break; }
+    case 'parte': S.hoja = { tipo:'parte', emp:b, fecha:c }; break;
+    case 'parte-ok': { const h = S.hoja, raiz = document.querySelector('.hoja');
+      const ls = [0, 1, 2].map(i => ({ p:raiz.querySelector(`[data-pp="${i}"]`).value, h:Number(raiz.querySelector(`[data-ph="${i}"]`).value) || 0, x:Number(raiz.querySelector(`[data-px="${i}"]`).value) || 0 })).filter(l => l.p && (l.h || l.x));
+      if (suma(ls.map(l => l.h + l.x)) > 16) { toast('Más de 16 horas en un día: revisa las cifras.'); break; }
+      D.partes = D.partes.filter(p => !(p.empleadoId === h.emp && p.fecha === h.fecha));
+      ls.forEach(l => D.partes.push({ id:nid('p'), empleadoId:h.emp, fecha:h.fecha, proyecto:l.p, horas:l.h, extra:l.x, validado:false, origen:'Oficina' }));
+      S.hoja = null; guardar(); toast('Parte cambiado.'); break; }
+    case 'corregir': S.hoja = { tipo:'corregir', emp:b }; break;
+    case 'corregir-ok': { const h = S.hoja, raiz = document.querySelector('.hoja'), v = k => raiz.querySelector(`[data-c="${k}"]`).value;
+      const motivo = v('motivo').trim(), ent = aMin(v('entrada')), sal = aMin(v('salida')), pau = Number(v('pausa')) || 0;
+      if (!motivo) { toast('Hace falta un motivo para cambiar la jornada.'); break; }
+      if (ent == null) { toast('Falta la hora de entrada.'); break; }
+      if (sal != null && sal <= ent) { toast('La salida tiene que ser después de la entrada.'); break; }
+      const j = D.jornadas.find(x => x.empleadoId === h.emp && x.fecha === S.dia);
+      const corr = { cuando:`${fecha(hoyIso())} ${hm(ahoraMin())}`, quien:'Oficina', motivo, antes:j ? { entrada:j.entrada, salida:j.salida } : { entrada:null, salida:null }, despues:{ entrada:ent, salida:sal } };
+      if (j) { Object.assign(j, { entrada:ent, salida:sal, pausa:pau }); j.correcciones.push(corr); if (!/Oficina/.test(j.origen)) j.origen += ' + Oficina'; }
+      else D.jornadas.push({ id:nid('j'), empleadoId:h.emp, fecha:S.dia, entrada:ent, salida:sal, pausa:pau, origen:'Oficina', correcciones:[corr] });
+      S.hoja = null; guardar(); toast('Guardado, con su motivo.'); break; }
+    case 'csv-jornada': { const mes = S.dia.slice(0, 7); const f = [['persona','fecha','entrada','salida','pausa_min','horas','como_se_apunto','corregida','motivo']];
+      D.jornadas.filter(j => j.fecha.startsWith(mes)).sort((x, y) => x.fecha.localeCompare(y.fecha)).forEach(j => f.push([nom(j.empleadoId), fecha(j.fecha), hm(j.entrada), j.salida == null ? '' : hm(j.salida), j.pausa, minT(j) == null ? '' : dec(minT(j) / 60), j.origen, j.correcciones.length ? 'sí' : 'no', j.correcciones.map(x => x.motivo).join(' | ')]));
+      descargar(`jornada-${mes}-DEMO.csv`, csv(f), 'text/csv;charset=utf-8'); toast('Descargado (datos inventados).'); return; }
+    case 'csv-tesoreria': { const mes = S.mes || hoyIso().slice(0, 7); const f = [['version','obra','fecha','horas_normales','horas_extra','importe_horas','km','importe_km']];
+      filasTesoreria(mes).forEach(x => f.push(['1', x.p, fecha(x.d), dec(x.h), dec(x.x), dec(x.imp), x.km, dec(x.km * D.costeKm)]));
+      descargar(`horas-por-obra-${mes}-DEMO.csv`, csv(f), 'text/csv;charset=utf-8'); toast('Descargado: sin nombres de personas.'); return; }
+    case 'ver': { const i = Number(b); clearT(); S.hoja = null; S.camara = null; S.offline = false; S.feat = i; S.gAbierto = false; FEATS[i].ver(); break; }
+    case 'ver-como': clearT(); S.hoja = null; S.camara = null; S.feat = null;
+      if (b === 'oficina') oficina('resumen'); else campo(b === 'encargado' ? 'e1' : 'e2', 'hoy'); break;
+    case 'device': S.device = b; break;
+    case 'panel': S.panel = b; break;
+    case 'g-abrir': S.gAbierto = true; break;
+    case 'g-cerrar': S.gAbierto = false; break;
+    case 'g-cerrar-fondo': S.gAbierto = false; break;
+    case 'copiar': { const t = textoRespuestas();
+      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { toast('Copiadas. Pegadlas en un correo o un WhatsApp.'); render(); }).catch(() => { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast('Copiadas.'); } catch (x) { toast('No se han podido copiar: usad «Descargar».'); } ta.remove(); render(); });
+      return; }
+    case 'bajar-resp': descargar('respuestas-propuesta-tajo.txt', textoRespuestas(), 'text/plain;charset=utf-8'); return;
+    default: return;
+  }
+  render();
+}
+
+document.addEventListener('click', ev => {
+  const el = ev.target.closest('[data-act]');
+  if (!el || el.disabled) return;
+  const v = el.dataset.act;
+  if ((v === 'cerrar-fondo' || v === 'g-cerrar-fondo') && ev.target !== el) return;
+  ev.preventDefault();
+  act(v, el);
+});
+document.addEventListener('input', ev => {
+  const t = ev.target;
+  if (t.dataset.resp) {
+    RESP[t.dataset.resp] = t.value; guardarResp();
+    document.querySelectorAll(`[data-resp="${t.dataset.resp}"]`).forEach(x => { if (x !== t) x.value = t.value; });
+    const cont = PREGUNTAS.filter(p => (RESP[p.id] || '').trim()).length;
+    document.querySelectorAll('[data-cuenta-preg]').forEach(x => { x.textContent = `Preguntas (${cont}/${PREGUNTAS.length})`; });
+  }
+  if (t.dataset.in) S.form[t.dataset.in] = t.value;
+});
+document.addEventListener('change', ev => {
+  const t = ev.target;
+  if (t.dataset.chg === 'salida') { const m = aMin(t.value); if (m != null) { S.form.salida = m; S.form.rep = repartir(jHoy(S.persona), m, S.form.pausa); render(); } }
+});
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { if (S.camara) { clearT(); S.camara = null; } else if (S.hoja) S.hoja = null; else if (S.gAbierto) S.gAbierto = false; else return; render(); } });
+setInterval(() => {
+  document.querySelectorAll('[data-reloj]').forEach(el => { const m = Math.max(0, ahoraMin() - Number(el.dataset.reloj)); el.textContent = `${Math.floor(m / 60)} h ${dos(m % 60)}`; });
+  const sb = document.querySelector('.sbar span'); if (sb) sb.textContent = hm(ahoraMin());
+}, 20000);
+
+/* modo según la pantalla: móvil o tablet de verdad a pantalla completa; ordenador con el marco y el panel */
+function calcModo() {
+  const w = innerWidth, tactil = matchMedia('(pointer: coarse)').matches;
+  return w < 700 ? 'movil' : (tactil && w < 1366) || w < 900 ? 'tablet' : 'marco';
+}
+let modoPrevio = null;
+function ajustarModo() {
+  const m = calcModo();
+  if (m === modoPrevio) return;
+  modoPrevio = m; S.modo = m;
+  render();
+}
+addEventListener('resize', ajustarModo);
+
+/* enlaces directos: ?ver=3, ?como=oficina, ?en=tablet */
+cargar();
+(() => {
+  S.modo = calcModo(); modoPrevio = S.modo;
+  const q = new URLSearchParams(location.search);
+  if (q.get('en') === 'tablet' || q.get('en') === 'movil') S.device = q.get('en');
+  const como = q.get('como');
+  if (como === 'oficina') oficina('resumen'); else if (como === 'encargado') campo('e1', 'hoy');
+  const v = Number(q.get('ver'));
+  if (v >= 1 && v <= FEATS.length) { S.feat = v - 1; FEATS[v - 1].ver(); }
+  if (q.get('en') === 'tablet' || q.get('en') === 'movil') S.device = q.get('en');
+  render();
+})();
+</script>
+</body>
+</html>
