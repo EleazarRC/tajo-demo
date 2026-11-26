@@ -62,9 +62,6 @@ body.full .strip{display:flex;align-items:center;gap:10px;height:46px;padding:0 
 .ctrl .fila{display:flex;align-items:center;gap:8px}
 .ctrl .fila>span{font-size:12.5px;color:var(--muted);width:62px;flex:none}
 .ctrl .seg{flex:1}
-.gtabs{display:flex;gap:18px;border-bottom:1px solid var(--line);margin-bottom:6px}
-.gtabs button{padding:8px 0;font-weight:650;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;font-size:14px}
-.gtabs button.on{color:var(--text);border-color:var(--pri)}
 .glist{overflow-y:auto;flex:1;min-height:120px;margin:0 -8px;padding:0 8px}
 .glist::-webkit-scrollbar{width:6px}.glist::-webkit-scrollbar-thumb{background:#c5ced5;border-radius:3px}
 .ggrupo{font-size:12px;color:var(--muted);font-weight:700;margin:12px 0 2px}
@@ -75,13 +72,7 @@ body.full .strip{display:flex;align-items:center;gap:10px;height:46px;padding:0 
 .gitem.on .n{background:var(--pri);color:#fff}
 .gitem .tt{flex:1;font-size:14.5px;line-height:1.3}
 .gitem .ver{color:var(--pri);font-weight:650;font-size:13px;white-space:nowrap}
-.gq{margin-top:10px;background:#fff8dd;border:1px solid #f0d77d;border-radius:12px;padding:10px 12px}
-.gq .tit{font-size:11.5px;font-weight:800;color:#7a5a00;letter-spacing:.05em;text-transform:uppercase;margin-bottom:3px}
-.gq p{margin:0 0 6px;font-size:13.5px}
-.gq textarea{width:100%;border:1px solid #e3cf86;border-radius:8px;padding:7px 9px;resize:vertical;min-height:52px;background:#fff;font-size:13.5px}
 .gpie{color:var(--muted);font-size:12px;margin-top:10px}
-.gacc{display:flex;gap:8px;margin:8px 0 4px}
-.gacc button{flex:1;justify-content:center}
 .gsheet{position:fixed;inset:0;z-index:80;background:rgba(10,16,22,.45);display:flex;align-items:flex-end}
 .gsheet .caja{background:var(--card);width:100%;max-height:88dvh;border-radius:20px 20px 0 0;padding:18px 18px 12px;display:flex;flex-direction:column;animation:sube .22s ease-out}
 .gsheet .cab{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
@@ -256,7 +247,7 @@ body.full .strip{display:flex;align-items:center;gap:10px;height:46px;padding:0 
 <script>
 'use strict';
 const VERSION = '1.0.1';
-const CLAVE_DATOS = 'tajo-demo-datos-v1', CLAVE_RESP = 'tajo-demo-respuestas-v1';
+const CLAVE_DATOS = 'tajo-demo-datos-v1';
 
 /* ================= Iconos ================= */
 const IC = {
@@ -408,51 +399,22 @@ function generar(hoyD) {
   return { version:1, generadoEl:hoy, costeKm:0.26, categorias, proyectos, empleados, cuadrillas, coches, jornadas, partes, trayectos, gastos, sig:n };
 }
 
-/* ================= Preguntas para la empresa ================= */
-const PREGUNTAS = [
-  ['p1','Cómo lo hacéis hoy','¿Quién rellena hoy las horas de cada persona y cada obra, y cada cuánto? ¿De dónde salen: partes en papel, WhatsApp, de memoria…?'],
-  ['p2','Cómo lo hacéis hoy','¿Cómo apuntáis hoy la hora de entrada y de salida de cada día (el registro de jornada)? ¿En papel, con una app, en un Excel?'],
-  ['p3','Cómo lo hacéis hoy','¿Usáis códigos que no son proyectos, como taller, nave, formación o vacaciones? ¿Cuáles?'],
-  ['p4','Cómo lo hacéis hoy','¿Apuntáis hoy los kilómetros y los repostajes en algún sitio? ¿Os vale una foto del cuentakilómetros y del ticket?'],
-  ['p5','Cómo lo hacéis hoy','¿Podéis pasarnos un ejemplo de cada Excel o papel que uséis, con datos inventados?'],
-  ['p6','Personas y coches','¿Cuántas personas apuntan horas y cuántos coches tenéis? ¿Hay obras sin cobertura de móvil?'],
-  ['p7','Personas y coches','¿Los coches son de la empresa, de renting o de los propios empleados? ¿Se usan también fuera del trabajo?'],
-  ['p8','Personas y coches','¿Algún coche lleva ya GPS o localizador?'],
-  ['p9','Personas y coches','¿Cada coche tiene un conductor fijo, o os los vais turnando?'],
-  ['p10','Personas y coches','Por la mañana, ¿pasáis por la nave antes de ir a la obra, o salís directamente desde casa? ¿Se cambia de obra a menudo en el mismo día?'],
-  ['p11','Qué queréis sacar','¿Qué es lo que más os importa: horas por obra, kilómetros por coche, lo que cuesta cada coche, los avisos de ITV y revisiones, o datos para las nóminas?'],
-  ['p12','Qué queréis sacar','¿Queréis que los kilómetros y los coches cuenten como coste de cada obra? ¿A qué precio por kilómetro?'],
-  ['p13','Qué queréis sacar','¿La gestoría o asesoría necesita algo de aquí para las nóminas (horas extra, pluses, dietas, kilómetros)?'],
-  ['p14','Quién lo usa','¿Quién apuntaría: cada empleado, el encargado por su cuadrilla, o la oficina?'],
-  ['p15','Quién lo usa','¿Desde el móvil, desde una tablet o desde el ordenador? ¿Tenéis móviles o tablets de empresa?'],
-  ['p16','Quién lo usa','¿Quién revisa y da por buenos los partes?'],
-  ['p17','Parte legal','¿Qué convenio colectivo aplicáis?'],
-  ['p18','Parte legal','¿Tenéis representantes de los trabajadores?'],
-  ['p19','Parte legal','¿Quién os lleva la parte laboral y la de protección de datos? Nos gustaría contar con esa persona antes de decidir lo del registro de jornada y lo del GPS.'],
-  ['p20','Odoo','¿Qué partes de Odoo pensáis usar, y para cuándo? ¿Habéis mirado sus módulos de flota, de horas o de fichaje?'],
-  ['p21','Esta propuesta','¿Qué le sobra y qué le falta? ¿Qué es lo que más usaríais?'],
-].map(([id, grupo, texto]) => ({ id, grupo, texto }));
-const PREG = Object.fromEntries(PREGUNTAS.map(p => [p.id, p]));
-
 /* ================= Estado ================= */
 let D;            // datos inventados
-let RESP = {};    // respuestas a las preguntas
 const S = {
   rol:'campo', persona:'e2', device:'movil', modo:'marco', tab:'hoy',
   hoja:null, camara:null, form:{}, offline:false, pendientes:0,
   semCampo:null, semOf:null, dia:null, mes:null, cocheVista:null,
-  panel:'funciones', feat:null, gAbierto:false, toast:null,
+  feat:null, gAbierto:false, toast:null,
 };
 function cargar() {
   const hoy = hoyIso();
   let g = null;
   try { g = JSON.parse(localStorage.getItem(CLAVE_DATOS) || 'null'); } catch (e) { g = null; }
   D = g && g.version === 1 && g.generadoEl === hoy ? g : generar(new Date());
-  try { RESP = JSON.parse(localStorage.getItem(CLAVE_RESP) || '{}') || {}; } catch (e) { RESP = {}; }
   guardar();
 }
 function guardar() { try { localStorage.setItem(CLAVE_DATOS, JSON.stringify(D)); } catch (e) { /* sin almacenamiento */ } }
-function guardarResp() { try { localStorage.setItem(CLAVE_RESP, JSON.stringify(RESP)); } catch (e) { /* sin almacenamiento */ } }
 const nid = p => `${p}x${++D.sig}`;
 
 /* temporizadores cancelables */
@@ -490,20 +452,20 @@ function obrasDe(e) {
 
 /* ================= Funciones de la lista «Explorar» ================= */
 const FEATS = [
-  { g:'movil', t:'Fichar con un toque: dónde y con qué coche', q:'p15', ver:() => { campo('e8', 'hoy'); if (estadoHoy('e8') === 'sin') abrirEmpezar(); } },
-  { g:'movil', t:'Cambiar de obra sin parar el día', q:'p10', ver:() => { campo('e2', 'hoy'); if (estadoHoy('e2') === 'trabajando') S.hoja = { tipo:'fichar' }; } },
-  { g:'movil', t:'Al terminar, horas por obra y kilómetros, casi sin escribir', q:'p1', ver:() => { campo('e1', 'hoy'); if (estadoHoy('e1') === 'trabajando') abrirTerminar(); } },
-  { g:'movil', t:'Foto del ticket o del cuentakilómetros', q:'p4', ver:() => { campo('e1', 'coche'); abrirCamara('ticket'); } },
-  { g:'movil', t:'Mi semana, con lo que ya validó la oficina', q:'p16', ver:() => { campo('e2', 'semana'); S.semCampo = masDias(lunes(hoyIso()), -7); } },
-  { g:'movil', t:'El encargado apunta por su cuadrilla', q:'p14', ver:() => { campo('e1', 'cuadrilla'); abrirCuadrilla(); } },
-  { g:'movil', t:'Sin cobertura en la obra: se envía después', q:'p6', ver:() => { campo('e2', 'hoy'); S.offline = true; S.pendientes = Math.max(S.pendientes, 2); } },
-  { g:'movil', t:'Qué se guarda de ti y quién lo ve', q:'p19', ver:() => { campo('e2', 'yo'); } },
-  { g:'tablet', t:'Avisos de ITV, seguro y revisiones', q:'p7', ver:() => { oficina('resumen'); } },
-  { g:'tablet', t:'Partes de la semana: revisar y validar de una vez', q:'p3', ver:() => { oficina('partes'); S.semOf = masDias(lunes(hoyIso()), -7); } },
-  { g:'tablet', t:'Registro de jornada: corregir deja rastro', q:'p2', ver:() => { oficina('jornada'); const c = D.jornadas.find(j => j.correcciones.length); S.dia = c ? c.fecha : hoyIso(); } },
-  { g:'tablet', t:'Lo que cuesta cada obra: horas y kilómetros', q:'p12', ver:() => { oficina('obras'); } },
-  { g:'tablet', t:'Para Tesorería, por obra y sin nombres', q:'p13', ver:() => { oficina('obras'); S.hoja = { tipo:'export' }; } },
-  { g:'tablet', t:'Cada coche: gastos, viajes y coste por km', q:'p8', ver:() => { oficina('coches'); S.cocheVista = 'c4'; } },
+  { g:'movil', t:'Fichar con un toque: dónde y con qué coche', ver:() => { campo('e8', 'hoy'); if (estadoHoy('e8') === 'sin') abrirEmpezar(); } },
+  { g:'movil', t:'Cambiar de obra sin parar el día', ver:() => { campo('e2', 'hoy'); if (estadoHoy('e2') === 'trabajando') S.hoja = { tipo:'fichar' }; } },
+  { g:'movil', t:'Al terminar, horas por obra y kilómetros, casi sin escribir', ver:() => { campo('e1', 'hoy'); if (estadoHoy('e1') === 'trabajando') abrirTerminar(); } },
+  { g:'movil', t:'Foto del ticket o del cuentakilómetros', ver:() => { campo('e1', 'coche'); abrirCamara('ticket'); } },
+  { g:'movil', t:'Mi semana, con lo que ya validó la oficina', ver:() => { campo('e2', 'semana'); S.semCampo = masDias(lunes(hoyIso()), -7); } },
+  { g:'movil', t:'El encargado apunta por su cuadrilla', ver:() => { campo('e1', 'cuadrilla'); abrirCuadrilla(); } },
+  { g:'movil', t:'Sin cobertura en la obra: se envía después', ver:() => { campo('e2', 'hoy'); S.offline = true; S.pendientes = Math.max(S.pendientes, 2); } },
+  { g:'movil', t:'Qué se guarda de ti y quién lo ve', ver:() => { campo('e2', 'yo'); } },
+  { g:'tablet', t:'Avisos de ITV, seguro y revisiones', ver:() => { oficina('resumen'); } },
+  { g:'tablet', t:'Partes de la semana: revisar y validar de una vez', ver:() => { oficina('partes'); S.semOf = masDias(lunes(hoyIso()), -7); } },
+  { g:'tablet', t:'Registro de jornada: corregir deja rastro', ver:() => { oficina('jornada'); const c = D.jornadas.find(j => j.correcciones.length); S.dia = c ? c.fecha : hoyIso(); } },
+  { g:'tablet', t:'Lo que cuesta cada obra: horas y kilómetros', ver:() => { oficina('obras'); } },
+  { g:'tablet', t:'Para Tesorería, por obra y sin nombres', ver:() => { oficina('obras'); S.hoja = { tipo:'export' }; } },
+  { g:'tablet', t:'Cada coche: gastos, viajes y coste por km', ver:() => { oficina('coches'); S.cocheVista = 'c4'; } },
 ];
 function campo(persona, tab) { S.rol = 'campo'; S.persona = persona; S.tab = tab; if (S.modo === 'marco') S.device = 'movil'; }
 function oficina(tab) { S.rol = 'oficina'; S.tab = tab; S.cocheVista = null; if (S.modo === 'marco') S.device = 'tablet'; }
@@ -549,7 +511,7 @@ function render() {
   device.className = dev;
   device.innerHTML = vApp(dev);
   document.querySelector('.topbar').innerHTML = `<div class="logo">${svg('logo')}</div><b>Tajo</b><span>· propuesta de diseño · coches, kilómetros y horas por obra · datos inventados</span>`;
-  document.querySelector('.strip').innerHTML = `<div class="logo">${svg('logo')}</div><div class="t"><b>Tajo</b> <span class="mut">· datos inventados</span></div>${S.feat != null ? `<button data-act="g-abrir" style="background:#fff3c4;color:#6b4e00">Pregunta</button>` : ''}<button data-act="g-abrir">${svg('lista')}Explorar</button>`;
+  document.querySelector('.strip').innerHTML = `<div class="logo">${svg('logo')}</div><div class="t"><b>Tajo</b> <span class="mut">· datos inventados</span></div><button data-act="g-abrir">${svg('lista')}Explorar</button>`;
   if (S.modo === 'marco') document.getElementById('guide').innerHTML = vGuia(false);
   document.getElementById('gsheet').innerHTML = S.modo !== 'marco' && S.gAbierto ? `<div class="gsheet" data-act="g-cerrar-fondo"><div class="caja">${vGuia(true)}</div></div>` : '';
   const c = document.querySelector('#device .content');
@@ -889,30 +851,16 @@ function vCamara() {
 
 /* ---------- Panel ---------- */
 function vGuia(enHoja) {
-  const cont = PREGUNTAS.filter(p => (RESP[p.id] || '').trim()).length;
   const ctrl = `<div class="ctrl"><div class="fila"><span>Ver como</span><div class="seg">${[['empleado','Empleado'],['encargado','Encargado'],['oficina','Oficina']].map(([k, n]) => `<button class="${rolVista() === k ? 'on' : ''}" data-act="ver-como:${k}">${n}</button>`).join('')}</div></div>
     ${S.modo === 'marco' ? `<div class="fila"><span>En</span><div class="seg">${[['movil','Móvil'],['tablet','Tablet']].map(([k, n]) => `<button class="${S.device === k ? 'on' : ''}" data-act="device:${k}">${n}</button>`).join('')}</div></div>` : ''}</div>`;
-  let lista;
-  if (S.panel === 'funciones') {
-    let g0 = '';
-    lista = FEATS.map((f, i) => { const g = f.g !== g0 ? `<div class="ggrupo">${f.g === 'movil' ? 'En el móvil · empleado y encargado' : 'En la tablet · oficina'}</div>` : ''; g0 = f.g;
-      return `${g}<button class="gitem ${S.feat === i ? 'on' : ''}" data-act="ver:${i}"><span class="n">${i + 1}</span><span class="tt">${esc(f.t)}</span><span class="ver">Ver ›</span></button>`; }).join('');
-  } else {
-    const grupos = [...new Set(PREGUNTAS.map(p => p.grupo))];
-    lista = `<p class="sm mut" style="margin:8px 0 4px">Lo que no sepáis, en blanco: lo vemos juntos. Se guarda en este navegador.</p><div class="gacc"><button class="btn peq pri" data-act="copiar">Copiar respuestas</button><button class="btn peq" data-act="bajar-resp">${svg('bajar', 15)}Descargar</button></div>` +
-      grupos.map(g => `<div class="ggrupo">${esc(g)}</div>${PREGUNTAS.filter(p => p.grupo === g).map(p => `<div class="gq" style="margin-top:6px"><p>${esc(p.texto)}</p><textarea data-resp="${p.id}" rows="2" placeholder="Vuestra respuesta">${esc(RESP[p.id] || '')}</textarea></div>`).join('')}`).join('');
-  }
-  const f = S.feat != null && S.panel === 'funciones' ? FEATS[S.feat] : null;
-  const q = f ? `<div class="gq"><div class="tit">Sobre esto, os preguntamos</div><p>${esc(PREG[f.q].texto)}</p><textarea data-resp="${f.q}" rows="2" placeholder="Vuestra respuesta (se guarda en este navegador)">${esc(RESP[f.q] || '')}</textarea></div>` : '';
+  let g0 = '';
+  const lista = FEATS.map((f, i) => { const g = f.g !== g0 ? `<div class="ggrupo">${f.g === 'movil' ? 'En el móvil · empleado y encargado' : 'En la tablet · oficina'}</div>` : ''; g0 = f.g;
+    return `${g}<button class="gitem ${S.feat === i ? 'on' : ''}" data-act="ver:${i}"><span class="n">${i + 1}</span><span class="tt">${esc(f.t)}</span><span class="ver">Ver ›</span></button>`; }).join('');
   return `${enHoja ? `<div class="cab"><div class="eyebrow">Explorar la app</div><button class="icbtn" data-act="g-cerrar" aria-label="Cerrar">${svg('x')}</button></div>` : '<div class="eyebrow">Explorar la app</div>'}
     <h2>Toca lo que quieras</h2><p class="gintro">${S.modo === 'marco' ? 'Abajo tienes las pestañas y el botón de fichar en el centro. O salta directamente a cada punto de la lista:' : 'Salta a cada punto de la lista, o usa la app tal cual:'}</p>
-    ${ctrl}<div class="gtabs"><button class="${S.panel === 'funciones' ? 'on' : ''}" data-act="panel:funciones">Funciones</button><button class="${S.panel === 'preguntas' ? 'on' : ''}" data-act="panel:preguntas" data-cuenta-preg>Preguntas (${cont}/${PREGUNTAS.length})</button></div>
-    <div class="glist">${lista}</div>${q}<div class="gpie">Propuesta de diseño ${VERSION} · datos inventados · nada sale de este navegador</div>`;
+    ${ctrl}<div class="glist">${lista}</div><div class="gpie">Propuesta de diseño ${VERSION} · datos inventados · nada sale de este navegador</div>`;
 }
 function rolVista() { return S.rol === 'oficina' ? 'oficina' : esJefe(yo()) ? 'encargado' : 'empleado'; }
-function textoRespuestas() {
-  return `Respuestas a la propuesta «Tajo» ${VERSION} (${fecha(hoyIso())})\n\n` + [...new Set(PREGUNTAS.map(p => p.grupo))].map(g => `== ${g} ==\n` + PREGUNTAS.filter(p => p.grupo === g).map(p => `${p.id.slice(1)}. ${p.texto}\n→ ${(RESP[p.id] || '').trim() || '(sin contestar)'}`).join('\n\n')).join('\n\n');
-}
 
 /* ================= Acciones ================= */
 let toastT;
@@ -1026,14 +974,9 @@ function act(cadena, el) {
     case 'ver-como': clearT(); S.hoja = null; S.camara = null; S.feat = null;
       if (b === 'oficina') oficina('resumen'); else campo(b === 'encargado' ? 'e1' : 'e2', 'hoy'); break;
     case 'device': S.device = b; break;
-    case 'panel': S.panel = b; break;
     case 'g-abrir': S.gAbierto = true; break;
     case 'g-cerrar': S.gAbierto = false; break;
     case 'g-cerrar-fondo': S.gAbierto = false; break;
-    case 'copiar': { const t = textoRespuestas();
-      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { toast('Copiadas. Pegadlas en un correo o un WhatsApp.'); render(); }).catch(() => { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast('Copiadas.'); } catch (x) { toast('No se han podido copiar: usad «Descargar».'); } ta.remove(); render(); });
-      return; }
-    case 'bajar-resp': descargar('respuestas-propuesta-tajo.txt', textoRespuestas(), 'text/plain;charset=utf-8'); return;
     default: return;
   }
   render();
@@ -1049,12 +992,6 @@ document.addEventListener('click', ev => {
 });
 document.addEventListener('input', ev => {
   const t = ev.target;
-  if (t.dataset.resp) {
-    RESP[t.dataset.resp] = t.value; guardarResp();
-    document.querySelectorAll(`[data-resp="${t.dataset.resp}"]`).forEach(x => { if (x !== t) x.value = t.value; });
-    const cont = PREGUNTAS.filter(p => (RESP[p.id] || '').trim()).length;
-    document.querySelectorAll('[data-cuenta-preg]').forEach(x => { x.textContent = `Preguntas (${cont}/${PREGUNTAS.length})`; });
-  }
   if (t.dataset.in) S.form[t.dataset.in] = t.value;
 });
 document.addEventListener('change', ev => {

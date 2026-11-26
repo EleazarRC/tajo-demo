@@ -8,7 +8,6 @@ Propuesta de diseño navegable de una app para llevar **coches, kilómetros y ho
 
 - **En el ordenador:** un móvil o una tablet dibujados y, al lado, «Toca lo que quieras», con la lista de funciones y su «Ver ›».
 - **En el móvil o la tablet:** a pantalla completa, con el botón «Explorar» arriba.
-- **Preguntas:** en el panel hay preguntas para la empresa. Las respuestas se guardan en el navegador y se pueden copiar o descargar.
 
 ## Enlaces directos
 
